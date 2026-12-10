@@ -1,0 +1,17 @@
+{
+"name": "univers-stok",
+"version": "1.0.0",
+"description": "Univers Stok - Briket ve Parke Taşı Üretim & Stok Yönetimi",
+"private": true,
+"scripts": {
+"build": "echo 'Static www folder ready'"
+},
+"dependencies": {
+"@capacitor/android": "^6.0.0",
+"@capacitor/app": "^6.0.0",
+"@capacitor/core": "^6.0.0"
+},
+"devDependencies": {
+"@capacitor/cli": "^6.0.0"
+}
+}
