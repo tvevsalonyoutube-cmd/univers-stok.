@@ -4,7 +4,7 @@
 "description": "Univers Stok - Briket ve Parke Taşı Üretim & Stok Yönetimi",
 "private": true,
 "scripts": {
-"build": "echo 'Static www folder ready'"
+"apk": "mkdir -p www assets && ([ -f Index.html ] && mv Index.html www/index.html || true) && ([ -f index.html ] && mv index.html www/index.html || true) && ([ -f icon.png ] && cp icon.png www/icon.png && cp icon.png assets/icon.png || true) && ([ -f www/icon.png ] && cp www/icon.png assets/icon.png || true) && npx cap add android && ([ -f assets/icon.png ] && npx capacitor-assets generate --android || true) && npx cap sync android && cd android && chmod +x gradlew && ./gradlew assembleDebug"
 },
 "dependencies": {
 "@capacitor/android": "^6.0.0",
