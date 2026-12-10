@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="application-name" content="Univers Stok">
+    <meta name="apple-mobile-web-app-title" content="Univers Stok">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Univers Stok - Üretim & Stok Yönetimi</title>
+    <style>
+        /* =========================================================
+           100% İNTERNETSİZ GÖMÜLÜ CSS (HARİCİ CDN BAĞIMLILIĞI YOK)
+           Capacitor / Android WebView APK Paketlemeye Tam Uyumlu
+           ========================================================= */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        button, input, select, textarea { font-family: inherit; font-size: 100%; color: inherit; }
+        button { cursor: pointer; background: transparent; border: none; }
+        input[type="text"], textarea, select { user-select: text; }
+
+        /* Görünüm & Yerleşim */
+        .hidden { display: none !important; }
+        .block { display: block; }
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .items-baseline { align-items: baseline; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .shrink-0 { flex-shrink: 0; }
+
+        /* Boşluklar & Boyutlar */
+        .gap-1 { gap: 0.25rem; }
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .space-y-1 > * + * { margin-top: 0.25rem; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .space-y-6 > * + * { margin-top: 1.5rem; }
+        .divide-y > * + * { border-top: 1px solid #f1f5f9; }
+        .divide-slate-100 > * + * { border-color: #f1f5f9; }
+
+        .w-full { width: 100%; }
+        .w-11\/12 { width: 91.666667%; }
+        .w-32 { width: 8rem; }
+        .w-2\.5 { width: 0.625rem; }
+        .h-2\.5 { height: 0.625rem; }
+        .h-2 { height: 0.5rem; }
+        .h-4 { height: 1rem; }
+        .w-4 { width: 1rem; }
+        .h-5 { height: 1.25rem; }
+        .w-5 { width: 1.25rem; }
+        .h-6 { height: 1.5rem; }
+        .w-6 { width: 1.5rem; }
+        .h-10 { height: 2.5rem; }
+        .w-10 { width: 2.5rem; }
+        .h-11 { height: 2.75rem; }
+        .w-11 { width: 2.75rem; }
+        .h-16 { height: 4rem; }
+        .object-cover { object-fit: cover; }
+        .max-w-md { max-width: 28rem; }
+        .max-w-3xl { max-width: 48rem; }
+        .max-h-\[60vh\] { max-height: 60vh; }
+        .max-h-\[82vh\] { max-height: 82vh; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mr-1 { margin-right: 0.25rem; }
+        .ml-0\.5 { margin-left: 0.125rem; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mb-0\.5 { margin-bottom: 0.125rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+
+        .p-1 { padding: 0.25rem; }
+        .p-1\.5 { padding: 0.375rem; }
+        .p-2 { padding: 0.5rem; }
+        .p-2\.5 { padding: 0.625rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-3\.5 { padding: 0.875rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-8 { padding: 2rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .pt-0 { padding-top: 0; }
+        .pt-0\.5 { padding-top: 0.125rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pt-4 { padding-top: 1rem; }
+        .pb-1\.5 { padding-bottom: 0.375rem; }
+        .pb-8 { padding-bottom: 2rem; }
+
+        /* Konumlandırma */
+        .sticky { position: sticky; }
+        .fixed { position: fixed; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .top-0 { top: 0; }
+        .top-16 { top: 4rem; }
+        .bottom-0 { bottom: 0; }
+        .left-0 { left: 0; }
+        .right-0 { right: 0; }
+        .left-1\/2 { left: 50%; }
+        .z-30 { z-index: 30; }
+        .z-40 { z-index: 40; }
+        .z-50 { z-index: 50; }
+        .overflow-hidden { overflow: hidden; }
+        .overflow-y-auto { overflow-y: auto; }
+        .pointer-events-none { pointer-events: none; }
+        .cursor-pointer { cursor: pointer; }
+        .cursor-not-allowed { cursor: not-allowed; }
+
+        /* Renkler & Arka Planlar */
+        .bg-white { background-color: #ffffff; }
+        .bg-slate-50 { background-color: #f8fafc; }
+        .bg-slate-50\/70 { background-color: rgba(248, 250, 252, 0.7); }
+        .bg-slate-50\/80 { background-color: rgba(248, 250, 252, 0.8); }
+        .bg-slate-100 { background-color: #f1f5f9; }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
+        .bg-amber-50 { background-color: #fffbeb; }
+        .bg-amber-50\/70 { background-color: rgba(255, 251, 235, 0.7); }
+        .bg-amber-50\/80 { background-color: rgba(255, 251, 235, 0.8); }
+        .bg-amber-100 { background-color: #fef3c7; }
+        .bg-amber-500 { background-color: #f59e0b; }
+        .bg-blue-50 { background-color: #eff6ff; }
+        .bg-blue-600 { background-color: #2563eb; }
+        .bg-emerald-50 { background-color: #ecfdf5; }
+        .bg-emerald-100 { background-color: #d1fae5; }
+        .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
+        .bg-emerald-600 { background-color: #059669; }
+        .bg-rose-50 { background-color: #fff1f2; }
+        .bg-rose-50\/70 { background-color: rgba(255, 241, 242, 0.7); }
+        .bg-rose-100 { background-color: #ffe4e6; }
+        .bg-rose-600 { background-color: #e11d48; }
+
+        .hover\:bg-slate-50:hover { background-color: #f8fafc; }
+        .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+        .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-slate-800:hover { background-color: #1e293b; }
+        .hover\:bg-emerald-100:hover { background-color: #d1fae5; }
+        .hover\:bg-emerald-700:hover { background-color: #047857; }
+        .hover\:bg-rose-100:hover { background-color: #ffe4e6; }
+        .hover\:bg-rose-700:hover { background-color: #be123c; }
+        .hover\:bg-blue-100:hover { background-color: #dbeafe; }
+        .hover\:bg-blue-700:hover { background-color: #1d4ed8; }
+
+        /* Metin & Tipografi */
+        .text-white { color: #ffffff; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-600 { color: #475569; }
+        .text-slate-700 { color: #334155; }
+        .text-slate-800 { color: #1e293b; }
+        .text-slate-900 { color: #0f172a; }
+        .text-amber-600 { color: #d97706; }
+        .text-amber-700 { color: #b45309; }
+        .text-amber-800 { color: #92400e; }
+        .text-amber-900 { color: #78350f; }
+        .text-blue-700 { color: #1d4ed8; }
+        .text-blue-800 { color: #1e40af; }
+        .text-emerald-300 { color: #6ee7b7; }
+        .text-emerald-600 { color: #059669; }
+        .text-emerald-700 { color: #047857; }
+        .text-emerald-800 { color: #065f46; }
+        .text-rose-600 { color: #e11d48; }
+        .text-rose-700 { color: #be123c; }
+        .text-rose-800 { color: #9f1239; }
+        .text-rose-900 { color: #881337; }
+
+        .text-\[10px\] { font-size: 10px; line-height: 14px; }
+        .text-\[11px\] { font-size: 11px; line-height: 15px; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+
+        .font-normal { font-weight: 400; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .italic { font-style: italic; }
+        .underline { text-decoration: underline; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-tight { letter-spacing: -0.025em; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .leading-tight { line-height: 1.25; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+
+        /* Kenarlık & Köşeler */
+        .border { border-width: 1px; border-style: solid; }
+        .border-t { border-top-width: 1px; border-top-style: solid; }
+        .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+        .border-slate-100 { border-color: #f1f5f9; }
+        .border-slate-200 { border-color: #e2e8f0; }
+        .border-slate-300 { border-color: #cbd5e1; }
+        .border-slate-700 { border-color: #334155; }
+        .border-amber-100 { border-color: #fef3c7; }
+        .border-amber-200 { border-color: #fde68a; }
+        .border-amber-200\/60 { border-color: rgba(253, 230, 138, 0.6); }
+        .border-amber-500 { border-color: #f59e0b; }
+        .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
+        .border-blue-200 { border-color: #bfdbfe; }
+        .border-blue-500 { border-color: #3b82f6; }
+        .border-emerald-200 { border-color: #a7f3d0; }
+        .border-emerald-500\/30 { border-color: rgba(16, 185, 129, 0.3); }
+        .border-rose-200 { border-color: #fecdd3; }
+        .border-rose-200\/60 { border-color: rgba(254, 205, 211, 0.6); }
+        .border-rose-300 { border-color: #fda4af; }
+        .border-rose-500 { border-color: #f43f5e; }
+
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        /* Gölge & Geçişler */
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        .nav-shadow { box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.05); padding-bottom: env(safe-area-inset-bottom); }
+        .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+
+        .transition { transition: all 0.15s ease-in-out; }
+        .transition-all { transition: all 0.3s ease-in-out; }
+        .transition-transform { transition: transform 0.2s ease-in-out; }
+        .rotate-180 { transform: rotate(180deg); }
+        .opacity-0 { opacity: 0; }
+        .opacity-100 { opacity: 1; }
+        .toast-center { transform: translate(-50%, 0); }
+        .toast-hidden { transform: translate(-50%, -10px); }
+        .active\:scale-95:active { transform: scale(0.95); }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #f59e0b;
+            outline-offset: -1px;
+        }
+
+        .brand-title-univers {
+            background: linear-gradient(135deg, #ffffff 10%, #fde68a 55%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+        }
+
+        .brand-title-stok {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 60%, #d97706 100%);
+            color: #0f172a;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            padding: 1px 7px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+        }
+
+        @media (min-width: 640px) {
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Bilgi Çubuğu (Header) -->
+    <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <button type="button" id="header-back-btn" onclick="switchTab('stok')" class="hidden bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 p-2 rounded-xl border border-slate-700 transition mr-1" title="Ana Ekrana Dön">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <div id="header-logo-box" class="flex items-center justify-center shrink-0">
+                    <div class="h-11 w-11 rounded-xl border border-amber-500/50 shadow-md overflow-hidden flex items-center justify-center bg-slate-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="w-full h-full">
+                            <defs>
+                                <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#0b132b"/>
+                                    <stop offset="100%" stop-color="#050a18"/>
+                                </linearGradient>
+                                <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#fde68a"/>
+                                    <stop offset="45%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#b45309"/>
+                                </linearGradient>
+                                <linearGradient id="silverGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="60%" stop-color="#cbd5e1"/>
+                                    <stop offset="100%" stop-color="#64748b"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="120" height="120" rx="22" fill="url(#bgGrad)"/>
+                            <g transform="translate(82, 46)" fill="url(#goldGrad)">
+                                <circle cx="0" cy="0" r="19"/>
+                                <rect x="-3.5" y="-25" width="7" height="8" rx="1.5"/>
+                                <rect x="-3.5" y="17" width="7" height="8" rx="1.5"/>
+                                <rect x="-25" y="-3.5" width="8" height="7" rx="1.5"/>
+                                <rect x="17" y="-3.5" width="8" height="7" rx="1.5"/>
+                                <rect x="-3.5" y="-25" width="7" height="8" rx="1.5" transform="rotate(45)"/>
+                                <rect x="-3.5" y="-25" width="7" height="8" rx="1.5" transform="rotate(135)"/>
+                                <rect x="-3.5" y="-25" width="7" height="8" rx="1.5" transform="rotate(225)"/>
+                                <rect x="-3.5" y="-25" width="7" height="8" rx="1.5" transform="rotate(315)"/>
+                                <circle cx="0" cy="0" r="10" fill="#080f24"/>
+                            </g>
+                            <path d="M25 22 L33 22 L35 55 L23 55 Z" fill="url(#goldGrad)"/>
+                            <rect x="24" y="20" width="10" height="3" rx="1" fill="#fde68a"/>
+                            <path d="M18 58 L38 44 L38 56 L54 44 L54 56 L70 44 L70 86 L18 86 Z" fill="url(#goldGrad)"/>
+                            <rect x="25" y="64" width="6" height="6" rx="1" fill="#080f24"/>
+                            <rect x="35" y="64" width="6" height="6" rx="1" fill="#080f24"/>
+                            <rect x="45" y="64" width="6" height="6" rx="1" fill="#080f24"/>
+                            <rect x="53" y="75" width="7" height="12" rx="1" fill="url(#silverGrad)"/>
+                            <rect x="63" y="67" width="7" height="20" rx="1" fill="url(#silverGrad)"/>
+                            <rect x="73" y="58" width="7" height="29" rx="1" fill="url(#silverGrad)"/>
+                            <rect x="83" y="48" width="7" height="39" rx="1" fill="url(#silverGrad)"/>
+                            <path d="M16 92 Q58 96 93 66" fill="none" stroke="url(#goldGrad)" stroke-width="4.5" stroke-linecap="round"/>
+                            <polygon points="99,60 86,63 95,73" fill="#fde68a"/>
+                            <text x="60" y="109" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="13" letter-spacing="1.2">UNIVERS</text>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="brand-title-univers text-lg leading-tight uppercase">UNIVERS</h1>
+                        <span class="brand-title-stok uppercase">STOK</span>
+                    </div>
+                    <p class="text-[11px] text-amber-300/80 font-medium">Üretim & Stok Yönetimi</p>
+                </div>
+            </div>
+            <span class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-full font-medium">
+                Hafıza Aktif
+            </span>
+        </div>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="max-w-3xl mx-auto px-4 pt-4">
+
+        <!-- Bildirim / Mesaj Kutusu -->
+        <div id="toast-container" class="fixed top-16 left-1/2 z-50 w-11/12 max-w-md pointer-events-none transition-all opacity-0 toast-hidden">
+            <div id="toast-box" class="bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg flex items-center justify-between border border-slate-700">
+                <span id="toast-message" class="text-sm font-medium">İşlem başarılı</span>
+            </div>
+        </div>
+
+        <!-- SEKME 1: GÜNCEL STOK DURUMU -->
+        <section id="tab-stok" class="space-y-4">
+            <div class="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-3 gap-1">
+                <button type="button" onclick="filterStockCategory('ALL')" id="cat-btn-ALL" class="cat-filter-btn bg-slate-900 text-white py-2 px-3 rounded-xl text-xs font-bold transition">
+                    Tümü
+                </button>
+                <button type="button" onclick="filterStockCategory('briket')" id="cat-btn-briket" class="cat-filter-btn text-slate-600 hover:bg-slate-100 py-2 px-3 rounded-xl text-xs font-bold transition">
+                    Briketler (6)
+                </button>
+                <button type="button" onclick="filterStockCategory('parke')" id="cat-btn-parke" class="cat-filter-btn text-slate-600 hover:bg-slate-100 py-2 px-3 rounded-xl text-xs font-bold transition">
+                    Parke Taşları (7)
+                </button>
+            </div>
+
+            <!-- Briket Stokları Bölümü -->
+            <div id="section-briket-stocks" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center cursor-pointer" onclick="toggleAccordion('briket-stock-list', 'icon-briket')">
+                    <h2 class="font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        Briket Stokları (Hollow & Solid)
+                    </h2>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-slate-500 font-medium">Birim: Adet</span>
+                        <svg id="icon-briket" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+                <div id="briket-stock-list" class="divide-y divide-slate-100"></div>
+            </div>
+
+            <!-- Parke Taşı Stokları Bölümü -->
+            <div id="section-parke-stocks" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center cursor-pointer" onclick="toggleAccordion('parke-stock-list', 'icon-parke')">
+                    <h2 class="font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                        Parke Taşı Stokları
+                    </h2>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-slate-500 font-medium">Birim: m² / Adet</span>
+                        <svg id="icon-parke" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+                <div id="parke-stock-list" class="divide-y divide-slate-100"></div>
+            </div>
+        </section>
+
+        <!-- SEKME 1.5: STOK DURUMU ÖZETİ & ANALİZ -->
+        <section id="tab-durum" class="hidden space-y-4">
+            <div class="grid grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
+                    <div class="text-[11px] font-semibold text-emerald-600">Toplam Üretim</div>
+                    <div id="durum-islem-uretim" class="text-base font-extrabold text-emerald-700 mt-0.5">0 İşlem</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
+                    <div class="text-[11px] font-semibold text-rose-600">Toplam Satış</div>
+                    <div id="durum-islem-satis" class="text-base font-extrabold text-rose-700 mt-0.5">0 İşlem</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h2 class="font-bold text-slate-800 text-sm">Ürün Bazlı Stok Durumu</h2>
+                    <span class="text-[11px] text-slate-500 font-medium">Palet & Miktar Özeti</span>
+                </div>
+                <div id="durum-urun-ozet-listesi" class="divide-y divide-slate-100 p-4 space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- SEKME 2: ÜRETİM GİRİŞİ (STOK EKLE) -->
+        <section id="tab-uretim" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <h2 class="font-bold text-lg text-slate-800 mb-1">Stok & Üretim Girişi</h2>
+                <p class="text-xs text-slate-500 mb-4">Palet sayısı ile üretim hesaplayabilir veya elinizdeki stoğu doğrudan ekleyebilirsiniz.</p>
+
+                <div class="bg-slate-100 p-1 rounded-xl grid grid-cols-2 gap-1 mb-4">
+                    <button type="button" onclick="setUretimEntryMode('palet')" id="mode-btn-palet" class="bg-white text-slate-900 shadow-sm py-2 px-3 rounded-lg text-xs font-bold transition">
+                        Palet İle Üretim
+                    </button>
+                    <button type="button" onclick="setUretimEntryMode('manuel')" id="mode-btn-manuel" class="text-slate-600 hover:text-slate-900 py-2 px-3 rounded-lg text-xs font-bold transition">
+                        Doğrudan Manuel Giriş
+                    </button>
+                </div>
+
+                <form id="form-uretim" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Kategori Seçiniz</label>
+                        <div class="grid grid-cols-2 gap-2 mb-3">
+                            <button type="button" onclick="setFormCategory('uretim', 'briket')" id="uretim-cat-briket" class="py-2.5 px-3 rounded-xl text-xs font-bold border border-amber-500 bg-amber-50 text-amber-800 transition">
+                                Briket (Adet)
+                            </button>
+                            <button type="button" onclick="setFormCategory('uretim', 'parke')" id="uretim-cat-parke" class="py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">
+                                Parke Taşı (m² / Adet)
+                            </button>
+                        </div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Ürün Seçiniz</label>
+                        <input type="hidden" id="uretim-urun">
+                        <button type="button" onclick="openProductPicker('uretim')" class="w-full bg-slate-50 hover:bg-slate-100 border border-slate-300 text-slate-900 rounded-xl p-3.5 flex items-center justify-between transition text-left shadow-sm">
+                            <div>
+                                <div id="uretim-urun-label" class="font-bold text-base text-slate-800">Ürün Seçiniz</div>
+                                <div id="uretim-urun-sub" class="text-xs text-slate-500 mt-0.5">Mevcut stok ve kalıp bilgisi</div>
+                            </div>
+                            <div class="bg-amber-100 text-amber-700 p-1.5 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div id="uretim-palet-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Üretilen Palet Sayısı (Tam Sayı)</label>
+                            <input type="text" inputmode="numeric" id="uretim-palet" placeholder="Örn: 500"
+                                class="format-number w-full bg-slate-50 border border-slate-300 text-slate-900 text-lg font-bold rounded-xl block p-3">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">1 Paletteki Adet (Ayarlı)</label>
+                            <input type="text" id="uretim-palet-ici" readonly
+                                class="w-full bg-slate-100 border border-slate-200 text-slate-600 text-lg font-semibold rounded-xl block p-3 cursor-not-allowed">
+                        </div>
+                    </div>
+
+                    <div id="uretim-manuel-fields" class="hidden space-y-3">
+                        <div>
+                            <label id="uretim-manuel-label" class="block text-sm font-semibold text-slate-700 mb-1.5">Stoğa Eklenecek Miktar (Adet)</label>
+                            <input type="text" inputmode="decimal" id="uretim-manuel-miktar" placeholder="Örn: 3.000"
+                                class="format-number w-full bg-slate-50 border border-slate-300 text-slate-900 text-lg font-bold rounded-xl block p-3">
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                        <div class="text-xs font-semibold text-amber-800 uppercase tracking-wider mb-1">İşlem Özeti</div>
+                        <div id="uretim-formul" class="text-sm text-amber-900 font-medium mb-2">Palet sayısı giriniz...</div>
+                        <div class="flex items-baseline justify-between border-t border-amber-200/60 pt-2">
+                            <span class="text-sm text-amber-800">Stoğa Eklenecek Net Miktar:</span>
+                            <span id="uretim-sonuc" class="text-xl font-bold text-amber-700">0</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Not / Açıklama (İsteğe Bağlı)</label>
+                        <input type="text" id="uretim-not" placeholder="Örn: Depo sayımı / Sabah vardiyası"
+                            class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-xl block p-3">
+                    </div>
+
+                    <button type="submit" id="uretim-submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-base">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                        </svg>
+                        Üretimi Kaydet ve Stoğa Ekle
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- SEKME 3: SATIŞ / ÇIKIŞ YAP (STOKTAN DÜŞ) -->
+        <section id="tab-satis" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <h2 class="font-bold text-lg text-slate-800 mb-1">Satış / Stok Çıkışı</h2>
+                <p class="text-xs text-slate-500 mb-4">Doğrudan miktar girerek veya palet sayısı hesaplatarak stoktan düşün.</p>
+
+                <div class="bg-slate-100 p-1 rounded-xl grid grid-cols-2 gap-1 mb-4">
+                    <button type="button" onclick="setSatisEntryMode('miktar')" id="satis-mode-btn-miktar" class="bg-white text-slate-900 shadow-sm py-2 px-3 rounded-lg text-xs font-bold transition">
+                        Doğrudan Miktar
+                    </button>
+                    <button type="button" onclick="setSatisEntryMode('palet')" id="satis-mode-btn-palet" class="text-slate-600 hover:text-slate-900 py-2 px-3 rounded-lg text-xs font-bold transition">
+                        Palet İle Satış
+                    </button>
+                </div>
+
+                <form id="form-satis" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Kategori Seçiniz</label>
+                        <div class="grid grid-cols-2 gap-2 mb-3">
+                            <button type="button" onclick="setFormCategory('satis', 'briket')" id="satis-cat-briket" class="py-2.5 px-3 rounded-xl text-xs font-bold border border-rose-500 bg-rose-50 text-rose-800 transition">
+                                Briket (Adet)
+                            </button>
+                            <button type="button" onclick="setFormCategory('satis', 'parke')" id="satis-cat-parke" class="py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">
+                                Parke Taşı (m² / Adet)
+                            </button>
+                        </div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Satılan Ürün</label>
+                        <input type="hidden" id="satis-urun">
+                        <button type="button" onclick="openProductPicker('satis')" class="w-full bg-slate-50 hover:bg-slate-100 border border-slate-300 text-slate-900 rounded-xl p-3.5 flex items-center justify-between transition text-left shadow-sm">
+                            <div>
+                                <div id="satis-urun-label" class="font-bold text-base text-slate-800">Ürün Seçiniz</div>
+                                <div id="satis-urun-sub" class="text-xs text-slate-500 mt-0.5">Mevcut stok bilgisi</div>
+                            </div>
+                            <div class="bg-rose-100 text-rose-700 p-1.5 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex justify-between items-center">
+                        <span class="text-sm text-slate-600 font-medium">Mevcut Depo Stoğu:</span>
+                        <span id="satis-mevcut-stok" class="text-base font-bold text-slate-900">0</span>
+                    </div>
+
+                    <div id="satis-miktar-fields">
+                        <label id="satis-miktar-label" class="block text-sm font-semibold text-slate-700 mb-1.5">Satılan Miktar (Adet)</label>
+                        <input type="text" inputmode="decimal" id="satis-miktar" placeholder="Örn: 100"
+                            class="format-number w-full bg-slate-50 border border-slate-300 text-slate-900 text-lg font-bold rounded-xl block p-3">
+                    </div>
+
+                    <div id="satis-palet-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Satılan Palet Sayısı (Tam Sayı)</label>
+                            <input type="text" inputmode="numeric" id="satis-palet" placeholder="Örn: 15"
+                                class="format-number w-full bg-slate-50 border border-slate-300 text-slate-900 text-lg font-bold rounded-xl block p-3">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">1 Paletteki Adet</label>
+                            <input type="text" id="satis-palet-ici" readonly
+                                class="w-full bg-slate-100 border border-slate-200 text-slate-600 text-lg font-semibold rounded-xl block p-3 cursor-not-allowed">
+                        </div>
+                    </div>
+
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 space-y-2">
+                        <div id="satis-formul" class="text-xs text-rose-800 font-medium">Satılacak miktarı giriniz...</div>
+                        <div class="flex items-center justify-between border-t border-rose-200/60 pt-2">
+                            <span class="text-sm font-medium text-rose-900">Satış Sonrası Kalan Stok:</span>
+                            <span id="satis-kalan-stok" class="text-lg font-bold text-rose-700">0</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Müşteri / Plaka / Not (İsteğe Bağlı)</label>
+                        <input type="text" id="satis-not" placeholder="Örn: Ahmet Yılmaz İnşaat - 34 ABC 12"
+                            class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-xl block p-3">
+                    </div>
+
+                    <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-base">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        Satışı Onayla ve Stoktan Düş
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- SEKME 4: HAREKET GEÇMİŞİ (TARİH & SAAT) -->
+        <section id="tab-gecmis" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <div>
+                        <h2 class="font-bold text-slate-800">Stok Hareket Geçmişi</h2>
+                        <p class="text-xs text-slate-500">Tarih, dönem ve ürüne göre filtreleyin</p>
+                    </div>
+                    <button type="button" onclick="exportToCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        Excel İndir
+                    </button>
+                </div>
+                <div class="bg-slate-50/70 px-4 py-2.5 border-b border-slate-200 grid grid-cols-3 gap-2">
+                    <select id="gecmis-tarih-filtre" class="bg-white border border-slate-300 text-xs rounded-lg px-2 py-1.5 font-semibold text-slate-700">
+                        <option value="ALL">Tüm Zamanlar</option>
+                        <option value="TODAY">Bugün</option>
+                        <option value="WEEK">Son 7 Gün</option>
+                        <option value="MONTH">Bu Ay</option>
+                    </select>
+                    <select id="gecmis-filtre" class="bg-white border border-slate-300 text-xs rounded-lg px-2 py-1.5 font-semibold text-slate-700">
+                        <option value="ALL">Tüm İşlemler</option>
+                        <option value="IN">Üretim (+)</option>
+                        <option value="OUT">Satış (-)</option>
+                    </select>
+                    <select id="gecmis-urun-filtre" class="bg-white border border-slate-300 text-xs rounded-lg px-2 py-1.5 font-semibold text-slate-700">
+                        <option value="ALL">Tüm Ürünler</option>
+                    </select>
+                </div>
+                <div id="gecmis-ozet-bar" class="bg-amber-50/80 px-4 py-2 border-b border-amber-100 flex justify-between items-center text-[11px] font-bold text-amber-900">
+                    <span>Filtre Özeti:</span>
+                    <span id="gecmis-ozet-metin">0 İşlem</span>
+                </div>
+                <div id="gecmis-listesi" class="divide-y divide-slate-100 max-h-[60vh] overflow-y-auto"></div>
+            </div>
+        </section>
+
+        <!-- SEKME 5: ÜRÜN KALIP & PALET AYARLARI -->
+        <section id="tab-ayarlar" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="mb-4">
+                    <h2 class="font-bold text-lg text-slate-800">Kalıp & Palet Ayarları</h2>
+                    <p class="text-xs text-slate-500 mt-1">Palet içi adetler tam sayı olarak girilmelidir. Tüm alanlar doğrulandıktan sonra topluca kaydedilir.</p>
+                </div>
+
+                <form id="form-ayarlar" class="space-y-6">
+                    <div>
+                        <h3 class="text-sm font-bold text-amber-700 uppercase tracking-wider border-b border-slate-200 pb-1.5 mb-3">Briket Palet İçi Adetleri (Tam Sayı)</h3>
+                        <div id="ayarlar-briket-list" class="space-y-3"></div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-sm font-bold text-blue-700 uppercase tracking-wider border-b border-slate-200 pb-1.5 mb-3">Parke Taşı Palet & m² Katsayıları</h3>
+                        <div id="ayarlar-parke-list" class="space-y-3"></div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition text-base">
+                        Ayarları Doğrula ve Kaydet
+                    </button>
+                </form>
+            </div>
+
+            <!-- Yedekleme ve Veri Sıfırlama -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+                <h3 class="font-bold text-sm text-slate-800">Raporlama, Yedekleme & Geri Yükleme</h3>
+                <p class="text-xs text-slate-500">Excel (.csv) raporu indirebilir veya doğrulamalı JSON yedeğinizi aktarabilirsiniz.</p>
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                    <button type="button" onclick="exportToCSV()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold py-2.5 px-2 rounded-xl text-xs border border-emerald-200 transition">
+                        Excel (.csv) İndir
+                    </button>
+                    <button type="button" id="btn-export" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-2.5 px-2 rounded-xl text-xs border border-slate-300 transition">
+                        Yedeği Kopyala
+                    </button>
+                    <button type="button" id="btn-import-toggle" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold py-2.5 px-2 rounded-xl text-xs border border-blue-200 transition">
+                        Geri Yükle
+                    </button>
+                </div>
+
+                <!-- Mobil / APK Uyumlu Rapor Paylaşım & Kopyalama Kutusu -->
+                <div id="csv-fallback-box" class="hidden bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl space-y-2.5 mt-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-900">Excel (.csv) Raporu Hazırlandı</span>
+                        <button type="button" onclick="document.getElementById('csv-fallback-box').classList.add('hidden')" class="text-xs font-bold text-emerald-700 underline">Kapat</button>
+                    </div>
+                    <p class="text-[11px] text-emerald-800">Cihaz otomatik indirmeyi engellerse aşağıdaki butonlarla raporu WhatsApp/Dosyalar'a paylaşabilir veya kopyalayabilirsiniz:</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="btn-share-csv" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 px-3 rounded-lg transition">
+                            Paylaş / Kaydet
+                        </button>
+                        <button type="button" id="btn-copy-csv" class="bg-white hover:bg-emerald-100 text-emerald-800 text-xs font-bold py-2 px-3 rounded-lg border border-emerald-300 transition">
+                            Raporu Kopyala
+                        </button>
+                    </div>
+                </div>
+
+                <div id="import-box" class="hidden bg-slate-50 border border-slate-200 p-3.5 rounded-xl space-y-2.5 mt-2">
+                    <label class="block text-xs font-bold text-slate-700">Kopyaladığınız Yedek Kodunu (JSON) Buraya Yapıştırın:</label>
+                    <textarea id="import-json-input" rows="4" placeholder='{"products": [...], "history": [...]}' class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-mono text-slate-800"></textarea>
+                    <div class="flex gap-2">
+                        <button type="button" id="btn-import-apply" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">Doğrula ve Yükle</button>
+                        <button type="button" id="btn-import-cancel" class="bg-white text-slate-700 text-xs font-bold px-3.5 py-2 rounded-lg border border-slate-300">İptal</button>
+                    </div>
+                </div>
+
+                <div class="pt-2 border-t border-slate-100">
+                    <button type="button" id="btn-reset-confirm" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold py-2.5 px-3 rounded-xl text-xs border border-rose-200 transition">
+                        Tüm Verileri Sıfırla
+                    </button>
+                </div>
+                <div id="reset-warning-box" class="hidden bg-rose-100 border border-rose-300 p-3 rounded-xl mt-2">
+                    <p class="text-xs text-rose-900 font-semibold mb-2">Dikkat! Tüm stok ve geçmiş kayıtları kalıcı olarak silinecek. Emin misiniz?</p>
+                    <div class="flex gap-2">
+                        <button type="button" id="btn-reset-yes" class="bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Evet, Sil</button>
+                        <button type="button" id="btn-reset-no" class="bg-white text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300">Vazgeç</button>
+                    </div>
+                </div>
+
+                <!-- Bozuk Veri Kurtarma / Koruma Uyarısı -->
+                <div id="corrupt-data-banner" class="hidden bg-amber-100 border border-amber-300 p-3.5 rounded-xl mt-2 space-y-2">
+                    <p class="text-xs text-amber-900 font-bold">⚠️ Hafızadaki veride tutarsızlık veya bozulma tespit edildi! Eski veriniz silinmedi ve koruma altına alındı.</p>
+                    <p class="text-[11px] text-amber-800">Ham veriyi kopyalayarak inceleyebilir veya onay vererek sıfırdan başlatabilirsiniz.</p>
+                    <div class="flex gap-2">
+                        <button type="button" id="btn-copy-corrupt-backup" class="bg-amber-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Ham Veriyi Kopyala</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Şık Özel Ürün Seçim Penceresi -->
+    <div id="product-picker-modal" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeProductPicker()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition"></div>
+        <div class="fixed bottom-0 left-0 right-0 max-w-3xl mx-auto bg-white rounded-t-3xl shadow-2xl border-t border-slate-200 flex flex-col max-h-[82vh]">
+            <div class="px-4 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80 rounded-t-3xl">
+                <button type="button" onclick="closeProductPicker()" class="flex items-center gap-1.5 text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:bg-slate-100 px-3 py-1.5 rounded-xl text-xs font-bold shadow-sm transition active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    Geri
+                </button>
+                <h3 id="picker-modal-title" class="font-bold text-slate-800 text-base">Ürün Seçiniz</h3>
+                <button type="button" onclick="closeProductPicker()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+            <div id="picker-modal-list" class="p-4 overflow-y-auto space-y-2.5 pb-8"></div>
+        </div>
+    </div>
+
+    <!-- Alt Navigasyon Çubuğu -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-40 nav-shadow">
+        <div class="max-w-3xl mx-auto grid grid-cols-6 h-16">
+            <button onclick="switchTab('stok')" id="nav-stok" class="nav-btn flex flex-col items-center justify-center text-amber-600 font-semibold">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+                <span class="text-[10px]">Stoklar</span>
+            </button>
+            <button onclick="switchTab('durum')" id="nav-durum" class="nav-btn flex flex-col items-center justify-center text-slate-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                <span class="text-[10px]">Durum</span>
+            </button>
+            <button onclick="switchTab('uretim')" id="nav-uretim" class="nav-btn flex flex-col items-center justify-center text-slate-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-[10px]">Üretim (+)</span>
+            </button>
+            <button onclick="switchTab('satis')" id="nav-satis" class="nav-btn flex flex-col items-center justify-center text-slate-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-[10px]">Satış (-)</span>
+            </button>
+            <button onclick="switchTab('gecmis')" id="nav-gecmis" class="nav-btn flex flex-col items-center justify-center text-slate-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-[10px]">Geçmiş</span>
+            </button>
+            <button onclick="switchTab('ayarlar')" id="nav-ayarlar" class="nav-btn flex flex-col items-center justify-center text-slate-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="text-[10px]">Ayarlar</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // ==========================================
+        // 1. VARSAYILAN ÜRÜN YAPISI VE VERİTABANI
+        // ==========================================
+        const STORAGE_KEY = 'briket_parke_stok_v1';
+        const CORRUPT_BACKUP_KEY = 'briket_parke_stok_v1_corrupt_backup';
+
+        const DEFAULT_PRODUCTS = [
+            { id: 'briket_4', name: '4 İnch Hollow', category: 'briket', subCategory: 'Hollow', perPallet: 14, perSqm: 1, stock: 0 },
+            { id: 'briket_6', name: '6 İnch Hollow', category: 'briket', subCategory: 'Hollow', perPallet: 10, perSqm: 1, stock: 0 },
+            { id: 'briket_8', name: '8 İnch Hollow', category: 'briket', subCategory: 'Hollow', perPallet: 8, perSqm: 1, stock: 0 },
+            { id: 'briket_solid_4', name: '4 İnch Solid', category: 'briket', subCategory: 'Solid', perPallet: 14, perSqm: 1, stock: 0 },
+            { id: 'briket_solid_6', name: '6 İnch Solid', category: 'briket', subCategory: 'Solid', perPallet: 10, perSqm: 1, stock: 0 },
+            { id: 'briket_solid_8', name: '8 İnch Solid', category: 'briket', subCategory: 'Solid', perPallet: 8, perSqm: 1, stock: 0 },
+
+            { id: 'parke_rect_60', name: 'Rectangle (60mm)', category: 'parke', perPallet: 28, perSqm: 50, stock: 0 },
+            { id: 'parke_rect_80', name: 'Rectangle (80mm)', category: 'parke', perPallet: 24, perSqm: 50, stock: 0 },
+            { id: 'parke_hexagon', name: 'Hexagon', category: 'parke', perPallet: 28, perSqm: 36, stock: 0 },
+            { id: 'parke_double_tt', name: 'Double TT', category: 'parke', perPallet: 28, perSqm: 35, stock: 0 },
+            { id: 'parke_double_ss', name: 'Double SS', category: 'parke', perPallet: 28, perSqm: 38, stock: 0 },
+            { id: 'parke_truva', name: 'Truva', category: 'parke', perPallet: 28, perSqm: 40, stock: 0 },
+            { id: 'parke_kerbiston', name: 'Kerbiston', category: 'parke', unitType: 'piece', perPallet: 18, perSqm: 1, stock: 0 }
+        ];
+
+        function isPieceUnit(product) {
+            return product.category === 'briket' || product.unitType === 'piece';
+        }
+
+        function getProductUnit(product) {
+            return isPieceUnit(product) ? 'Adet' : 'm²';
+        }
+
+        let selectedUretimCat = 'briket';
+        let selectedSatisCat = 'briket';
+        let uretimEntryMode = 'palet';
+        let satisEntryMode = 'miktar';
+        let currentTab = 'stok';
+
+        let appData = {
+            products: [],
+            history: []
+        };
+        let idCounter = 0;
+        let corruptDataProtectionFailed = false;
+
+        function generateUniqueId() {
+            idCounter = (idCounter + 1) % 1000;
+            const rand = Math.floor(Math.random() * 1000);
+            return `${Date.now()}_${String(idCounter).padStart(3, '0')}_${String(rand).padStart(3, '0')}`;
+        }
+
+        function extractTimestampFromId(id) {
+            if (typeof id === 'number' && id > 1000000000000) return id;
+            if (typeof id === 'string') {
+                const ts = parseInt(id.split('_')[0], 10);
+                if (!isNaN(ts) && ts > 1000000000000) return ts;
+            }
+            return 0;
+        }
+
+        // ==========================================
+        // 2. GÜVENLİK (XSS KAÇIŞI) & FORMATLAMA
+        // ==========================================
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatTR(num) {
+            if (num === null || num === undefined || isNaN(num)) return '0';
+            return Number(num).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+        }
+
+        function parseTR(str) {
+            if (str === null || str === undefined || str === '') return 0;
+            const cleaned = String(str).replace(/\./g, '').replace(',', '.').trim();
+            if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+            return parseFloat(cleaned);
+        }
+
+        function isPositiveInteger(num) {
+            return typeof num === 'number' && Number.isFinite(num) && num > 0 && Number.isInteger(num);
+        }
+
+        function isPositiveNumber(num) {
+            return typeof num === 'number' && Number.isFinite(num) && num > 0;
+        }
+
+        function getCurrentDateTimeTR() {
+            const now = new Date();
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()} - ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const box = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+
+            msgEl.textContent = message;
+            if (type === 'error') {
+                box.className = "bg-rose-600 text-white px-4 py-3 rounded-xl shadow-lg flex items-center justify-between border border-rose-500";
+            } else {
+                box.className = "bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg flex items-center justify-between border border-slate-700";
+            }
+
+            container.classList.remove('opacity-0', 'toast-hidden');
+            container.classList.add('opacity-100', 'toast-center');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                container.classList.remove('opacity-100', 'toast-center');
+                container.classList.add('opacity-0', 'toast-hidden');
+            }, 3200);
+        }
+
+        function attachNumberFormatters() {
+            document.querySelectorAll('.format-number').forEach(input => {
+                input.addEventListener('input', function () {
+                    const allowDecimal = this.getAttribute('inputmode') !== 'numeric';
+                    let val = allowDecimal
+                        ? this.value.replace(/[^0-9,]/g, '')
+                        : this.value.replace(/[^0-9]/g, '');
+
+                    const parts = val.split(',');
+                    if (parts.length > 2) {
+                        val = parts[0] + ',' + parts.slice(1).join('');
+                    }
+                    if (parts[0]) {
+                        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                    }
+                    this.value = allowDecimal ? parts.join(',') : parts[0];
+
+                    if (this.id === 'uretim-palet' || this.id === 'uretim-manuel-miktar') calculateProductionPreview();
+                    if (this.id === 'satis-miktar' || this.id === 'satis-palet') calculateSalePreview();
+                });
+            });
+        }
+
+        // ==========================================
+        // 3. HAFIZA YÖNETİMİ & SIKI YEDEK DOĞRULAMA
+        // ==========================================
+        function validateAndSanitizeBackup(parsed) {
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                return { valid: false, error: "Geçersiz JSON kök yapısı." };
+            }
+            if (!Array.isArray(parsed.products) || parsed.products.length === 0) {
+                return { valid: false, error: "Yedek dosyasında ürün listesi eksik." };
+            }
+            if (!Array.isArray(parsed.history)) {
+                return { valid: false, error: "Yedek dosyasında hareket geçmişi listesi geçersiz." };
+            }
+
+            const validIds = new Set(DEFAULT_PRODUCTS.map(p => p.id));
+            const seenIds = new Set();
+
+            for (const item of parsed.products) {
+                if (!item || typeof item !== 'object') {
+                    return { valid: false, error: "Bozuk ürün kaydı tespit edildi." };
+                }
+                if (typeof item.id !== 'string' || !validIds.has(item.id)) {
+                    return { valid: false, error: `Tanımsız ürün kimliği: ${String(item.id || '')}` };
+                }
+                if (seenIds.has(item.id)) {
+                    return { valid: false, error: `Tekrarlanan ürün kimliği: ${item.id}` };
+                }
+                seenIds.add(item.id);
+
+                const defProd = DEFAULT_PRODUCTS.find(d => d.id === item.id);
+                if (!isPositiveInteger(item.perPallet)) {
+                    return { valid: false, error: `${defProd.name} için palet içi adet pozitif tam sayı olmalıdır.` };
+                }
+                if (!isPositiveNumber(item.perSqm)) {
+                    return { valid: false, error: `${defProd.name} için m² katsayısı geçersiz.` };
+                }
+                if (typeof item.stock !== 'number' || !Number.isFinite(item.stock) || item.stock < 0) {
+                    return { valid: false, error: `${defProd.name} için stok miktarı negatif veya geçersiz.` };
+                }
+                if (isPieceUnit(defProd) && !Number.isInteger(item.stock)) {
+                    return { valid: false, error: `${defProd.name} adet bazlı üründür, stoğu tam sayı olmalıdır.` };
+                }
+            }
+
+            const sanitizedProducts = DEFAULT_PRODUCTS.map(defProd => {
+                const incoming = parsed.products.find(p => p.id === defProd.id);
+                if (!incoming) return { ...defProd };
+                return {
+                    ...defProd,
+                    perPallet: incoming.perPallet,
+                    perSqm: isPieceUnit(defProd) ? 1 : incoming.perSqm,
+                    stock: Number(incoming.stock.toFixed(2))
+                };
+            });
+
+            const sanitizedHistory = [];
+            const seenHistoryIds = new Set();
+            for (const h of parsed.history) {
+                if (!h || typeof h !== 'object') {
+                    return { valid: false, error: "Geçmiş listesinde bozuk kayıt bulundu." };
+                }
+                if (h.type !== 'IN' && h.type !== 'OUT') {
+                    return { valid: false, error: "Geçmiş kaydında geçersiz işlem türü." };
+                }
+                if (typeof h.productId !== 'string' || !validIds.has(h.productId)) {
+                    return { valid: false, error: "Geçmiş kaydında tanımsız ürün kimliği." };
+                }
+                if (typeof h.amount !== 'number' || !Number.isFinite(h.amount) || h.amount <= 0) {
+                    return { valid: false, error: "Geçmiş kaydında geçersiz işlem miktarı." };
+                }
+                const defProd = DEFAULT_PRODUCTS.find(d => d.id === h.productId);
+                if (isPieceUnit(defProd) && !Number.isInteger(h.amount)) {
+                    return { valid: false, error: `${defProd.name} için geçmiş işlem miktarı tam sayı olmalıdır.` };
+                }
+                if (typeof h.timestamp !== 'string' || h.timestamp.trim().length === 0) {
+                    return { valid: false, error: "Geçmiş kaydında tarih/saat bilgisi eksik." };
+                }
+
+                const normalizedId = (typeof h.id === 'string' && h.id.trim().length > 0)
+                    ? h.id.slice(0, 64)
+                    : ((typeof h.id === 'number' && Number.isFinite(h.id)) ? String(h.id) : generateUniqueId());
+
+                if (seenHistoryIds.has(normalizedId)) {
+                    return { valid: false, error: `Geçmiş kayıtlarında yinelenen işlem kimliği tespit edildi (${normalizedId}).` };
+                }
+                seenHistoryIds.add(normalizedId);
+
+                sanitizedHistory.push({
+                    id: normalizedId,
+                    type: h.type,
+                    productId: defProd.id,
+                    productName: defProd.name,
+                    amount: Number(h.amount.toFixed(2)),
+                    unit: getProductUnit(defProd),
+                    detail: typeof h.detail === 'string' ? h.detail.slice(0, 200) : '',
+                    note: typeof h.note === 'string' ? h.note.slice(0, 200) : '',
+                    timestamp: h.timestamp.slice(0, 40)
+                });
+            }
+
+            const replayCheck = verifyHistoryConsistency(sanitizedProducts, sanitizedHistory);
+            if (!replayCheck.valid) {
+                return { valid: false, error: replayCheck.error };
+            }
+
+            return {
+                valid: true,
+                data: {
+                    products: sanitizedProducts,
+                    history: sanitizedHistory
+                }
+            };
+        }
+
+        function verifyHistoryConsistency(productsList, historyList, enforceExactBalance = true) {
+            const runningBalances = {};
+            productsList.forEach(p => {
+                runningBalances[p.id] = 0;
+            });
+
+            const chronological = [...historyList].reverse();
+
+            for (const entry of chronological) {
+                const prod = productsList.find(p => p.id === entry.productId);
+                if (!prod) {
+                    return { valid: false, error: `Bilinmeyen ürün hareketi: ${entry.productId}` };
+                }
+
+                if (entry.type === 'IN') {
+                    runningBalances[prod.id] = Number((runningBalances[prod.id] + entry.amount).toFixed(2));
+                } else if (entry.type === 'OUT') {
+                    const nextBal = Number((runningBalances[prod.id] - entry.amount).toFixed(2));
+                    if (nextBal < 0) {
+                        return {
+                            valid: false,
+                            error: `${prod.name} stoğu geçmiş bir satış aşamasında sıfırın altına (${formatTR(nextBal)} ${getProductUnit(prod)}) düşüyor.`
+                        };
+                    }
+                    runningBalances[prod.id] = nextBal;
+                }
+            }
+
+            if (enforceExactBalance) {
+                for (const prod of productsList) {
+                    const expected = Number(runningBalances[prod.id].toFixed(2));
+                    const actual = Number(prod.stock.toFixed(2));
+                    if (Math.abs(expected - actual) > 0.001) {
+                        return {
+                            valid: false,
+                            error: `${prod.name} kayıtlı stoğu (${formatTR(actual)}) ile hareket toplamı (${formatTR(expected)}) uyuşmuyor.`
+                        };
+                    }
+                }
+            }
+
+            return { valid: true, balances: runningBalances };
+        }
+
+        function quarantineCorruptData(rawString) {
+            try {
+                const payload = JSON.stringify({
+                    quarantinedAt: getCurrentDateTimeTR(),
+                    raw: rawString
+                });
+                localStorage.setItem(CORRUPT_BACKUP_KEY, payload);
+                return true;
+            } catch (e) {
+                console.error("Bozuk veri karantina alanına taşınamadı:", e);
+                return false;
+            }
+        }
+
+        function loadData() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const banner = document.getElementById('corrupt-data-banner');
+            const existingQuarantine = localStorage.getItem(CORRUPT_BACKUP_KEY);
+
+            if (banner) {
+                if (existingQuarantine) banner.classList.remove('hidden');
+                else banner.classList.add('hidden');
+            }
+
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    const check = validateAndSanitizeBackup(parsed);
+                    if (check.valid) {
+                        appData = check.data;
+                        return;
+                    } else {
+                        console.error("Veri doğrulama hatası:", check.error);
+                        const protectedCopy = quarantineCorruptData(raw);
+                        corruptDataProtectionFailed = !protectedCopy;
+                        appData.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                        appData.history = [];
+                        if (banner) banner.classList.remove('hidden');
+                        showToast(protectedCopy
+                            ? `Bozuk veri ayrı yedek alana korundu. (${check.error})`
+                            : `Bozuk veri yedeklenemedi. Eski veri korunuyor; yedek alınmadan kayıt yapılamaz. (${check.error})`, "error");
+                        return;
+                    }
+                } catch (e) {
+                    console.error("JSON ayrıştırma hatası:", e);
+                    const protectedCopy = quarantineCorruptData(raw);
+                    corruptDataProtectionFailed = !protectedCopy;
+                    appData.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                    appData.history = [];
+                    if (banner) banner.classList.remove('hidden');
+                    showToast(protectedCopy
+                        ? "Hafıza verisi bozuktu; ham veri ayrı yedek alana korundu."
+                        : "Hafıza verisi bozuk ve yedeklenemedi. Eski veri korunuyor; yedek alınmadan kayıt yapılamaz.", "error");
+                    return;
+                }
+            }
+            appData.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            appData.history = [];
+            saveData();
+        }
+
+        function copyRawCorruptBackup() {
+            const quarantined = localStorage.getItem(CORRUPT_BACKUP_KEY);
+            let rawBackup = '';
+            if (quarantined) {
+                try {
+                    const wrapper = JSON.parse(quarantined);
+                    rawBackup = typeof wrapper.raw === 'string' ? wrapper.raw : quarantined;
+                } catch (e) {
+                    rawBackup = quarantined;
+                }
+            } else {
+                rawBackup = localStorage.getItem(STORAGE_KEY) || '';
+            }
+            if (!rawBackup) {
+                showToast("Kopyalanacak ham yedek veri bulunamadı.", "error");
+                return;
+            }
+            const tempInput = document.createElement('textarea');
+            tempInput.value = rawBackup;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast("Ayrı yedek alandaki ham veri panoya kopyalandı!");
+            } catch (e) {
+                showToast("Kopyalama başarısız oldu.", "error");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function saveData() {
+            if (corruptDataProtectionFailed) {
+                showToast("Güvenlik nedeniyle kayıt durduruldu. Önce bozuk ham veriyi kopyalayıp güvenli bir yere kaydedin.", "error");
+                return false;
+            }
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+                return true;
+            } catch (e) {
+                console.error("Depolama yazma hatası:", e);
+                showToast("Kayıt başarısız! Cihaz depolama alanı dolu veya erişim engelli.", "error");
+                return false;
+            }
+        }
+
+        function toggleAccordion(listId, iconId) {
+            const listEl = document.getElementById(listId);
+            const iconEl = document.getElementById(iconId);
+            listEl.classList.toggle('hidden');
+            iconEl.classList.toggle('rotate-180');
+        }
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+            const tabs = ['stok', 'durum', 'uretim', 'satis', 'gecmis', 'ayarlar'];
+            tabs.forEach(t => {
+                const sectionEl = document.getElementById(`tab-${t}`);
+                const navEl = document.getElementById(`nav-${t}`);
+                if (sectionEl) sectionEl.classList.add('hidden');
+                if (navEl) {
+                    navEl.classList.remove('text-amber-600', 'font-semibold');
+                    navEl.classList.add('text-slate-500');
+                }
+            });
+
+            const activeSection = document.getElementById(`tab-${tabName}`);
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            if (activeSection) activeSection.classList.remove('hidden');
+            if (activeNav) {
+                activeNav.classList.remove('text-slate-500');
+                activeNav.classList.add('text-amber-600', 'font-semibold');
+            }
+
+            const backBtn = document.getElementById('header-back-btn');
+            const logoBox = document.getElementById('header-logo-box');
+            if (tabName === 'stok') {
+                backBtn.classList.add('hidden');
+                logoBox.classList.remove('hidden');
+            } else {
+                backBtn.classList.remove('hidden');
+                logoBox.classList.add('hidden');
+            }
+
+            if (tabName === 'stok') renderStockLists();
+            if (tabName === 'durum') renderStatusSummary();
+            if (tabName === 'gecmis') renderHistoryList();
+            if (tabName === 'ayarlar') renderSettingsForm();
+        }
+
+        function filterStockCategory(cat) {
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                btn.className = "cat-filter-btn text-slate-600 hover:bg-slate-100 py-2 px-3 rounded-xl text-xs font-bold transition";
+            });
+            const activeBtn = document.getElementById(`cat-btn-${cat}`);
+            if (activeBtn) {
+                activeBtn.className = "cat-filter-btn bg-slate-900 text-white py-2 px-3 rounded-xl text-xs font-bold transition";
+            }
+
+            const briketSec = document.getElementById('section-briket-stocks');
+            const parkeSec = document.getElementById('section-parke-stocks');
+            if (cat === 'ALL') {
+                briketSec.classList.remove('hidden');
+                parkeSec.classList.remove('hidden');
+            } else if (cat === 'briket') {
+                briketSec.classList.remove('hidden');
+                parkeSec.classList.add('hidden');
+            } else if (cat === 'parke') {
+                briketSec.classList.add('hidden');
+                parkeSec.classList.remove('hidden');
+            }
+        }
+
+        function renderStockLists() {
+            const briketContainer = document.getElementById('briket-stock-list');
+            const parkeContainer = document.getElementById('parke-stock-list');
+
+            briketContainer.innerHTML = '';
+            parkeContainer.innerHTML = '';
+
+            appData.products.forEach(prod => {
+                const unit = getProductUnit(prod);
+                const approxPallets = isPieceUnit(prod)
+                    ? (prod.stock / prod.perPallet)
+                    : ((prod.stock * prod.perSqm) / prod.perPallet);
+
+                const subInfo = isPieceUnit(prod)
+                    ? `1 Palet: ${formatTR(prod.perPallet)} Adet • ≈ ${formatTR(Math.floor(approxPallets))} Palet`
+                    : `1 Palet: ${formatTR(prod.perPallet)} Adet • 1 m²: ${formatTR(prod.perSqm)} Adet • ≈ ${formatTR(Math.floor(approxPallets))} Palet`;
+
+                const rowHtml = `
+                    <div class="p-4 flex items-center justify-between hover:bg-slate-50 transition">
+                        <div>
+                            <div class="font-bold text-slate-800 text-sm">${escapeHTML(prod.name)}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHTML(subInfo)}</div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-base font-extrabold ${prod.stock > 0 ? 'text-slate-900' : 'text-slate-400'}">
+                                ${formatTR(prod.stock)}
+                            </span>
+                            <span class="text-xs font-bold text-slate-500 ml-0.5">${escapeHTML(unit)}</span>
+                        </div>
+                    </div>
+                `;
+
+                if (prod.category === 'briket') {
+                    briketContainer.innerHTML += rowHtml;
+                } else {
+                    parkeContainer.innerHTML += rowHtml;
+                }
+            });
+        }
+
+        function renderStatusSummary() {
+            const uretimCount = appData.history.filter(h => h.type === 'IN').length;
+            const satisCount = appData.history.filter(h => h.type === 'OUT').length;
+            document.getElementById('durum-islem-uretim').textContent = `${uretimCount} İşlem`;
+            document.getElementById('durum-islem-satis').textContent = `${satisCount} İşlem`;
+
+            const listEl = document.getElementById('durum-urun-ozet-listesi');
+            const maxStock = Math.max(...appData.products.map(p => p.stock), 1);
+
+            listEl.innerHTML = appData.products.map(p => {
+                const unit = getProductUnit(p);
+                const pallets = isPieceUnit(p) ? (p.stock / p.perPallet) : ((p.stock * p.perSqm) / p.perPallet);
+                const pct = Math.min(100, Math.round((p.stock / maxStock) * 100));
+                const barColor = p.category === 'briket' ? 'bg-amber-500' : 'bg-blue-600';
+
+                return `
+                    <div class="pt-2 first:pt-0">
+                        <div class="flex justify-between items-center text-xs mb-1">
+                            <span class="font-bold text-slate-800">${escapeHTML(p.name)}</span>
+                            <span class="font-extrabold text-slate-900">${formatTR(p.stock)} ${escapeHTML(unit)} <span class="text-slate-400 font-normal">(≈ ${formatTR(Math.floor(pallets))} Palet)</span></span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                            <div class="${barColor} h-2 rounded-full transition-all" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 4.5 ÜRÜN SEÇİM PENCERESİ & ÜRETİM GİRİŞİ
+        // ==========================================
+        let activePickerTarget = 'uretim';
+
+        function setFormCategory(formType, cat) {
+            if (formType === 'uretim') {
+                selectedUretimCat = cat;
+                document.getElementById('uretim-cat-briket').className = cat === 'briket'
+                    ? "py-2.5 px-3 rounded-xl text-xs font-bold border border-amber-500 bg-amber-50 text-amber-800 transition"
+                    : "py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition";
+                document.getElementById('uretim-cat-parke').className = cat === 'parke'
+                    ? "py-2.5 px-3 rounded-xl text-xs font-bold border border-blue-500 bg-blue-50 text-blue-800 transition"
+                    : "py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition";
+            } else {
+                selectedSatisCat = cat;
+                document.getElementById('satis-cat-briket').className = cat === 'briket'
+                    ? "py-2.5 px-3 rounded-xl text-xs font-bold border border-rose-500 bg-rose-50 text-rose-800 transition"
+                    : "py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition";
+                document.getElementById('satis-cat-parke').className = cat === 'parke'
+                    ? "py-2.5 px-3 rounded-xl text-xs font-bold border border-rose-500 bg-rose-50 text-rose-800 transition"
+                    : "py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition";
+            }
+            populateSelects();
+        }
+
+        function populateSelects() {
+            const uretimProducts = appData.products.filter(p => p.category === selectedUretimCat);
+            const currentUretimId = document.getElementById('uretim-urun').value;
+            const selectedUretimProd = uretimProducts.find(p => p.id === currentUretimId) || uretimProducts[0];
+            if (selectedUretimProd) {
+                setSelectedProduct('uretim', selectedUretimProd.id);
+            }
+
+            const satisProducts = appData.products.filter(p => p.category === selectedSatisCat);
+            const currentSatisId = document.getElementById('satis-urun').value;
+            const selectedSatisProd = satisProducts.find(p => p.id === currentSatisId) || satisProducts[0];
+            if (selectedSatisProd) {
+                setSelectedProduct('satis', selectedSatisProd.id);
+            }
+        }
+
+        function updateInputModeForProduct(inputEl, product) {
+            if (!inputEl || !product) return;
+            if (isPieceUnit(product)) {
+                inputEl.setAttribute('inputmode', 'numeric');
+                inputEl.value = inputEl.value.split(',')[0];
+            } else {
+                inputEl.setAttribute('inputmode', 'decimal');
+            }
+        }
+
+        function setSelectedProduct(target, prodId) {
+            const prod = appData.products.find(p => p.id === prodId);
+            if (!prod) return;
+
+            const subText = isPieceUnit(prod)
+                ? `Mevcut Stok: ${formatTR(prod.stock)} Adet • 1 Palet: ${formatTR(prod.perPallet)} Adet`
+                : `Mevcut Stok: ${formatTR(prod.stock)} m² • 1 Palet: ${formatTR(prod.perPallet)} Adet (1 m² = ${formatTR(prod.perSqm)} Adet)`;
+
+            if (target === 'uretim') {
+                document.getElementById('uretim-urun').value = prod.id;
+                document.getElementById('uretim-urun-label').textContent = prod.name;
+                document.getElementById('uretim-urun-sub').textContent = subText;
+                updateInputModeForProduct(document.getElementById('uretim-manuel-miktar'), prod);
+                calculateProductionPreview();
+            } else {
+                document.getElementById('satis-urun').value = prod.id;
+                document.getElementById('satis-urun-label').textContent = prod.name;
+                document.getElementById('satis-urun-sub').textContent = subText;
+                updateInputModeForProduct(document.getElementById('satis-miktar'), prod);
+                calculateSalePreview();
+            }
+        }
+
+        function openProductPicker(target) {
+            activePickerTarget = target;
+            const cat = target === 'uretim' ? selectedUretimCat : selectedSatisCat;
+            const currentId = document.getElementById(`${target}-urun`).value;
+            const filtered = appData.products.filter(p => p.category === cat);
+
+            document.getElementById('picker-modal-title').textContent = cat === 'briket' ? 'Briket Çeşidi Seçin' : 'Parke Taşı Seçin';
+
+            const listEl = document.getElementById('picker-modal-list');
+            listEl.innerHTML = filtered.map(prod => {
+                const isSelected = prod.id === currentId;
+                const unit = getProductUnit(prod);
+                const borderClass = isSelected
+                    ? (target === 'uretim' ? 'border-amber-500 bg-amber-50/70' : 'border-rose-500 bg-rose-50/70')
+                    : 'border-slate-200 bg-white hover:bg-slate-50';
+
+                return `
+                    <button type="button" data-action="select-product" data-product-id="${escapeHTML(prod.id)}" class="w-full p-3.5 rounded-2xl border ${borderClass} flex items-center justify-between text-left transition active:scale-95">
+                        <div>
+                            <div class="font-bold text-slate-900 text-sm">${escapeHTML(prod.name)}</div>
+                            <div class="text-xs text-slate-500 mt-0.5">1 Palet: ${formatTR(prod.perPallet)} Adet ${!isPieceUnit(prod) ? `• 1 m²: ${formatTR(prod.perSqm)} Adet` : ''}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                Stok: ${formatTR(prod.stock)} ${escapeHTML(unit)}
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('product-picker-modal').classList.remove('hidden');
+        }
+
+        function closeProductPicker() {
+            document.getElementById('product-picker-modal').classList.add('hidden');
+        }
+
+        function selectProductFromPicker(prodId) {
+            setSelectedProduct(activePickerTarget, prodId);
+            closeProductPicker();
+        }
+
+        function setSatisEntryMode(mode) {
+            satisEntryMode = mode;
+            const miktarBtn = document.getElementById('satis-mode-btn-miktar');
+            const paletBtn = document.getElementById('satis-mode-btn-palet');
+            const miktarFields = document.getElementById('satis-miktar-fields');
+            const paletFields = document.getElementById('satis-palet-fields');
+
+            if (mode === 'miktar') {
+                miktarBtn.className = "bg-white text-slate-900 shadow-sm py-2 px-3 rounded-lg text-xs font-bold transition";
+                paletBtn.className = "text-slate-600 hover:text-slate-900 py-2 px-3 rounded-lg text-xs font-bold transition";
+                miktarFields.classList.remove('hidden');
+                paletFields.classList.add('hidden');
+            } else {
+                paletBtn.className = "bg-white text-slate-900 shadow-sm py-2 px-3 rounded-lg text-xs font-bold transition";
+                miktarBtn.className = "text-slate-600 hover:text-slate-900 py-2 px-3 rounded-lg text-xs font-bold transition";
+                miktarFields.classList.add('hidden');
+                paletFields.classList.remove('hidden');
+            }
+            calculateSalePreview();
+        }
+
+        function setUretimEntryMode(mode) {
+            uretimEntryMode = mode;
+            const paletBtn = document.getElementById('mode-btn-palet');
+            const manuelBtn = document.getElementById('mode-btn-manuel');
+            const paletFields = document.getElementById('uretim-palet-fields');
+            const manuelFields = document.getElementById('uretim-manuel-fields');
+            const submitBtn = document.getElementById('uretim-submit-btn');
+
+            if (mode === 'palet') {
+                paletBtn.className = "bg-white text-slate-900 shadow-sm py-2 px-3 rounded-lg text-xs font-bold transition";
+                manuelBtn.className = "text-slate-600 hover:text-slate-900 py-2 px-3 rounded-lg text-xs font-bold transition";
+                paletFields.classList.remove('hidden');
+                manuelFields.classList.add('hidden');
+                submitBtn.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                    </svg>
+                    Üretimi Kaydet ve Stoğa Ekle
+                `;
+            } else {
+                manuelBtn.className = "bg-white text-slate-900 shadow-sm py-2 px-3 rounded-lg text-xs font-bold transition";
+                paletBtn.className = "text-slate-600 hover:text-slate-900 py-2 px-3 rounded-lg text-xs font-bold transition";
+                paletFields.classList.add('hidden');
+                manuelFields.classList.remove('hidden');
+                submitBtn.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    Manuel Miktarı Stoğa Ekle
+                `;
+            }
+            calculateProductionPreview();
+        }
+
+        function calculateProductionPreview() {
+            const prodId = document.getElementById('uretim-urun').value;
+            const product = appData.products.find(p => p.id === prodId);
+            if (!product) return;
+
+            const unit = getProductUnit(product);
+            document.getElementById('uretim-palet-ici').value = `${formatTR(product.perPallet)} Adet`;
+            document.getElementById('uretim-manuel-label').textContent = `Stoğa Eklenecek Miktar (${unit}${isPieceUnit(product) ? ' - Tam Sayı' : ''})`;
+
+            const formulEl = document.getElementById('uretim-formul');
+            const sonucEl = document.getElementById('uretim-sonuc');
+
+            if (uretimEntryMode === 'palet') {
+                const paletCount = parseTR(document.getElementById('uretim-palet').value);
+                if (!isPositiveInteger(paletCount)) {
+                    formulEl.textContent = 'Tam sayı palet adedi giriniz...';
+                    sonucEl.textContent = `0 ${unit}`;
+                    return;
+                }
+                const totalPieces = paletCount * product.perPallet;
+                if (isPieceUnit(product)) {
+                    formulEl.textContent = `${formatTR(paletCount)} Palet × ${formatTR(product.perPallet)} Adet = ${formatTR(totalPieces)} Adet`;
+                    sonucEl.textContent = `+${formatTR(totalPieces)} Adet`;
+                } else {
+                    const sqm = Number((totalPieces / product.perSqm).toFixed(2));
+                    formulEl.textContent = `(${formatTR(paletCount)} Palet × ${formatTR(product.perPallet)} Adet) ÷ ${formatTR(product.perSqm)} = ${formatTR(sqm)} m²`;
+                    sonucEl.textContent = `+${formatTR(sqm)} m²`;
+                }
+            } else {
+                const manuelAmount = parseTR(document.getElementById('uretim-manuel-miktar').value);
+                if (!isPositiveNumber(manuelAmount)) {
+                    formulEl.textContent = 'Eklenecek miktarı giriniz...';
+                    sonucEl.textContent = `0 ${unit}`;
+                    return;
+                }
+                if (isPieceUnit(product) && !Number.isInteger(manuelAmount)) {
+                    formulEl.textContent = 'Adet bazlı ürünlerde tam sayı girilmelidir!';
+                    sonucEl.textContent = `0 ${unit}`;
+                    return;
+                }
+                const newTotal = Number((product.stock + manuelAmount).toFixed(2));
+                formulEl.textContent = `Mevcut (${formatTR(product.stock)}) + Eklenecek (${formatTR(manuelAmount)}) = ${formatTR(newTotal)} ${unit}`;
+                sonucEl.textContent = `+${formatTR(manuelAmount)} ${unit}`;
+            }
+        }
+
+        document.getElementById('form-uretim').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const prodId = document.getElementById('uretim-urun').value;
+            const note = document.getElementById('uretim-not').value.trim();
+
+            const product = appData.products.find(p => p.id === prodId);
+            if (!product) return;
+
+            const unit = getProductUnit(product);
+            let addedAmount = 0;
+            let detailText = '';
+
+            if (uretimEntryMode === 'palet') {
+                const paletCount = parseTR(document.getElementById('uretim-palet').value);
+                if (!isPositiveInteger(paletCount)) {
+                    showToast("Palet sayısı pozitif bir tam sayı olmalıdır.", "error");
+                    return;
+                }
+                const totalPieces = paletCount * product.perPallet;
+                if (isPieceUnit(product)) {
+                    addedAmount = totalPieces;
+                    detailText = `${formatTR(paletCount)} Palet × ${formatTR(product.perPallet)} Adet`;
+                } else {
+                    addedAmount = Number((totalPieces / product.perSqm).toFixed(2));
+                    detailText = `(${formatTR(paletCount)} Palet × ${formatTR(product.perPallet)} Adet) ÷ ${formatTR(product.perSqm)}`;
+                }
+            } else {
+                const manuelAmount = parseTR(document.getElementById('uretim-manuel-miktar').value);
+                if (!isPositiveNumber(manuelAmount)) {
+                    showToast("Lütfen 0'dan büyük geçerli bir miktar girin.", "error");
+                    return;
+                }
+                if (isPieceUnit(product) && !Number.isInteger(manuelAmount)) {
+                    showToast(`${product.name} adet bazlıdır, tam sayı girilmelidir.`, "error");
+                    return;
+                }
+                addedAmount = Number(manuelAmount.toFixed(2));
+                detailText = `Doğrudan Manuel Stok Girişi (+${formatTR(addedAmount)} ${unit})`;
+            }
+
+            const prevStock = product.stock;
+            const newStock = Number((product.stock + addedAmount).toFixed(2));
+            const newEntry = {
+                id: generateUniqueId(),
+                type: 'IN',
+                productId: product.id,
+                productName: product.name,
+                amount: addedAmount,
+                unit: unit,
+                detail: `${detailText} | Yeni Stok: ${formatTR(newStock)} ${unit}`,
+                note: note,
+                timestamp: getCurrentDateTimeTR()
+            };
+
+            product.stock = newStock;
+            appData.history.unshift(newEntry);
+
+            if (!saveData()) {
+                product.stock = prevStock;
+                appData.history.shift();
+                return;
+            }
+
+            this.reset();
+            populateSelects();
+            renderStockLists();
+            renderStatusSummary();
+            renderHistoryList();
+            showToast(`${product.name} stoğuna +${formatTR(addedAmount)} ${unit} eklendi!`);
+            switchTab('stok');
+        });
+
+        // ==========================================
+        // 5. SATIŞ (STOK DÜŞME) HESAPLAMA VE KAYIT
+        // ==========================================
+        function getCalculatedSaleAmount(product) {
+            if (satisEntryMode === 'miktar') {
+                return parseTR(document.getElementById('satis-miktar').value);
+            } else {
+                const paletCount = parseTR(document.getElementById('satis-palet').value);
+                if (!isPositiveInteger(paletCount)) return NaN;
+                const totalPieces = paletCount * product.perPallet;
+                return isPieceUnit(product) ? totalPieces : Number((totalPieces / product.perSqm).toFixed(2));
+            }
+        }
+
+        function calculateSalePreview() {
+            const prodId = document.getElementById('satis-urun').value;
+            const product = appData.products.find(p => p.id === prodId);
+            if (!product) return;
+
+            const unit = getProductUnit(product);
+            document.getElementById('satis-mevcut-stok').textContent = `${formatTR(product.stock)} ${unit}`;
+            document.getElementById('satis-miktar-label').textContent = `Satılan Miktar (${unit}${isPieceUnit(product) ? ' - Tam Sayı' : ''})`;
+            document.getElementById('satis-palet-ici').value = `${formatTR(product.perPallet)} Adet`;
+
+            const formulEl = document.getElementById('satis-formul');
+            const kalanEl = document.getElementById('satis-kalan-stok');
+            const saleAmount = getCalculatedSaleAmount(product);
+
+            if (!isPositiveNumber(saleAmount)) {
+                formulEl.textContent = satisEntryMode === 'miktar' ? 'Satılacak miktarı giriniz...' : 'Tam sayı palet adedi giriniz...';
+                kalanEl.textContent = `${formatTR(product.stock)} ${unit}`;
+                return;
+            }
+
+            if (satisEntryMode === 'miktar' && isPieceUnit(product) && !Number.isInteger(saleAmount)) {
+                formulEl.textContent = 'Adet bazlı ürünlerde tam sayı girilmelidir!';
+                kalanEl.textContent = `${formatTR(product.stock)} ${unit}`;
+                return;
+            }
+
+            if (satisEntryMode === 'palet') {
+                const paletCount = parseTR(document.getElementById('satis-palet').value);
+                formulEl.textContent = isPieceUnit(product)
+                    ? `${formatTR(paletCount)} Palet × ${formatTR(product.perPallet)} Adet = ${formatTR(saleAmount)} Adet düşülecek`
+                    : `(${formatTR(paletCount)} Palet × ${formatTR(product.perPallet)} Adet) ÷ ${formatTR(product.perSqm)} = ${formatTR(saleAmount)} m² düşülecek`;
+            } else {
+                formulEl.textContent = `${formatTR(product.stock)} ${unit} mevcut stoktan ${formatTR(saleAmount)} ${unit} düşülecek`;
+            }
+
+            const remaining = Number((product.stock - saleAmount).toFixed(2));
+            kalanEl.textContent = `${formatTR(remaining)} ${unit}`;
+            if (remaining < 0) {
+                kalanEl.classList.add('text-rose-900', 'underline');
+            } else {
+                kalanEl.classList.remove('text-rose-900', 'underline');
+            }
+        }
+
+        document.getElementById('form-satis').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const prodId = document.getElementById('satis-urun').value;
+            const note = document.getElementById('satis-not').value.trim();
+
+            const product = appData.products.find(p => p.id === prodId);
+            if (!product) return;
+
+            const unit = getProductUnit(product);
+            const saleAmount = getCalculatedSaleAmount(product);
+
+            if (!isPositiveNumber(saleAmount)) {
+                showToast(satisEntryMode === 'palet' ? "Satılan palet sayısı pozitif tam sayı olmalıdır." : "Lütfen geçerli bir satış miktarı girin.", "error");
+                return;
+            }
+
+            if (isPieceUnit(product) && !Number.isInteger(saleAmount)) {
+                showToast(`${product.name} için satış miktarı tam sayı olmalıdır.`, "error");
+                return;
+            }
+
+            const cleanSaleAmount = Number(saleAmount.toFixed(2));
+            if (cleanSaleAmount > product.stock) {
+                showToast(`Yetersiz stok! Mevcut: ${formatTR(product.stock)} ${unit}`, "error");
+                return;
+            }
+
+            let detailText = '';
+            if (satisEntryMode === 'palet') {
+                const paletCount = parseTR(document.getElementById('satis-palet').value);
+                detailText = isPieceUnit(product)
+                    ? `${formatTR(paletCount)} Palet × ${formatTR(product.perPallet)} Adet`
+                    : `(${formatTR(paletCount)} Palet × ${formatTR(product.perPallet)} Adet) ÷ ${formatTR(product.perSqm)}`;
+            } else {
+                detailText = `Doğrudan Satış (-${formatTR(cleanSaleAmount)} ${unit})`;
+            }
+
+            const prevStock = product.stock;
+            const newStock = Number((product.stock - cleanSaleAmount).toFixed(2));
+            const newEntry = {
+                id: generateUniqueId(),
+                type: 'OUT',
+                productId: product.id,
+                productName: product.name,
+                amount: cleanSaleAmount,
+                unit: unit,
+                detail: `${detailText} | Kalan: ${formatTR(newStock)} ${unit}`,
+                note: note,
+                timestamp: getCurrentDateTimeTR()
+            };
+
+            product.stock = newStock;
+            appData.history.unshift(newEntry);
+
+            if (!saveData()) {
+                product.stock = prevStock;
+                appData.history.shift();
+                return;
+            }
+
+            this.reset();
+            populateSelects();
+            renderStockLists();
+            renderStatusSummary();
+            renderHistoryList();
+            showToast(`${product.name} stoğundan -${formatTR(cleanSaleAmount)} ${unit} düşüldü!`);
+            switchTab('stok');
+        });
+
+        // ==========================================
+        // 6. HAREKET GEÇMİŞİ VE KRONOLOJİK KAYIT İPTALİ
+        // ==========================================
+        function deleteHistoryEntry(entryId) {
+            const targetId = String(entryId);
+            const idx = appData.history.findIndex(h => String(h.id) === targetId);
+            if (idx === -1) return;
+
+            const candidateHistory = appData.history.filter((_, i) => i !== idx);
+            const simulation = verifyHistoryConsistency(appData.products, candidateHistory, false);
+
+            if (!simulation.valid) {
+                showToast(`Kayıt silinemez! ${simulation.error}`, "error");
+                return;
+            }
+
+            const prevProducts = JSON.parse(JSON.stringify(appData.products));
+            const prevHistory = [...appData.history];
+
+            appData.history = candidateHistory;
+            appData.products.forEach(p => {
+                p.stock = simulation.balances[p.id];
+            });
+
+            if (!saveData()) {
+                appData.products = prevProducts;
+                appData.history = prevHistory;
+                return;
+            }
+
+            renderHistoryList();
+            renderStockLists();
+            renderStatusSummary();
+            populateSelects();
+            showToast("Kayıt iptal edildi ve kronolojik stok akışı yeniden hesaplandı.");
+        }
+
+        function renderHistoryList() {
+            const container = document.getElementById('gecmis-listesi');
+            const typeFilter = document.getElementById('gecmis-filtre').value;
+            const dateFilter = document.getElementById('gecmis-tarih-filtre').value;
+            const prodFilterSelect = document.getElementById('gecmis-urun-filtre');
+
+            const currentProdVal = prodFilterSelect.value;
+            prodFilterSelect.innerHTML = `<option value="ALL">Tüm Ürünler</option>` +
+                appData.products.map(p => `<option value="${escapeHTML(p.id)}" ${p.id === currentProdVal ? 'selected' : ''}>${escapeHTML(p.name)}</option>`).join('');
+            const prodFilter = prodFilterSelect.value;
+
+            const now = new Date();
+            const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+            const sevenDaysAgo = startOfToday - (6 * 24 * 60 * 60 * 1000);
+            const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+            const filtered = appData.history.filter(item => {
+                if (typeFilter !== 'ALL' && item.type !== typeFilter) return false;
+                if (prodFilter !== 'ALL' && item.productId !== prodFilter) return false;
+
+                if (dateFilter !== 'ALL') {
+                    let itemTime = extractTimestampFromId(item.id);
+                    if (!itemTime && item.timestamp) {
+                        const parts = item.timestamp.split(' - ')[0].split('.');
+                        if (parts.length === 3) {
+                            itemTime = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0])).getTime();
+                        }
+                    }
+                    if (dateFilter === 'TODAY' && itemTime < startOfToday) return false;
+                    if (dateFilter === 'WEEK' && itemTime < sevenDaysAgo) return false;
+                    if (dateFilter === 'MONTH' && itemTime < startOfMonth) return false;
+                }
+                return true;
+            });
+
+            let inSum = 0, outSum = 0;
+            filtered.forEach(i => { if (i.type === 'IN') inSum += i.amount; else outSum += i.amount; });
+            const ozetEl = document.getElementById('gecmis-ozet-metin');
+            if (ozetEl) {
+                ozetEl.textContent = `${filtered.length} Kayıt | Giriş: +${formatTR(inSum)} • Çıkış: -${formatTR(outSum)}`;
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">Seçilen kriterlere uygun kayıt bulunamadı.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const isIn = item.type === 'IN';
+                const badgeClass = isIn ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-rose-100 text-rose-800 border-rose-200';
+                const sign = isIn ? '+' : '-';
+                const typeLabel = isIn ? 'ÜRETİM / GİRİŞ' : 'SATIŞ / ÇIKIŞ';
+
+                return `
+                    <div class="p-4 flex items-start justify-between gap-3 hover:bg-slate-50">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${badgeClass}">${typeLabel}</span>
+                                <span class="font-bold text-slate-800 text-sm">${escapeHTML(item.productName)}</span>
+                            </div>
+                            <div class="text-xs text-slate-600">${escapeHTML(item.detail)}</div>
+                            ${item.note ? `<div class="text-xs text-slate-500 italic">Not: ${escapeHTML(item.note)}</div>` : ''}
+                            <div class="text-[11px] text-slate-400 font-medium pt-0.5 flex items-center gap-3">
+                                <span>🕒 ${escapeHTML(item.timestamp)}</span>
+                                <button type="button" data-action="delete-history" data-history-id="${escapeHTML(String(item.id))}" class="text-rose-600 font-bold underline">İptal Et / Sil</button>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span class="text-base font-extrabold ${isIn ? 'text-emerald-600' : 'text-rose-600'}">
+                                ${sign}${formatTR(item.amount)}
+                            </span>
+                            <span class="text-xs font-semibold text-slate-500 block">${escapeHTML(item.unit)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.addEventListener('click', function (event) {
+            const actionButton = event.target.closest('[data-action]');
+            if (!actionButton) return;
+            const action = actionButton.dataset.action;
+            if (action === 'select-product') {
+                selectProductFromPicker(actionButton.dataset.productId || '');
+            } else if (action === 'delete-history') {
+                deleteHistoryEntry(actionButton.dataset.historyId || '');
+            }
+        });
+
+        document.getElementById('gecmis-filtre').addEventListener('change', renderHistoryList);
+        document.getElementById('gecmis-tarih-filtre').addEventListener('change', renderHistoryList);
+        document.getElementById('gecmis-urun-filtre').addEventListener('change', renderHistoryList);
+
+        // ==========================================
+        // 6.5 GÜVENLİ CSV RAPORLAMA (APK & WEB UYUMLU)
+        // ==========================================
+        function sanitizeCSVCell(value) {
+            let str = value === null || value === undefined ? '' : String(value);
+            if (/^[=+\-@\t\r]/.test(str)) {
+                str = "'" + str;
+            }
+            str = str.replace(/"/g, '""').replace(/\r?\n/g, ' ');
+            return `"${str}"`;
+        }
+
+        function exportToCSV() {
+            const sep = ';';
+            let csv = '\uFEFF';
+            csv += `${sanitizeCSVCell(`GÜNCEL DEPO STOK DURUMU (${getCurrentDateTimeTR()})`)}\n`;
+            csv += [
+                sanitizeCSVCell('Ürün Adı'),
+                sanitizeCSVCell('Kategori'),
+                sanitizeCSVCell('Mevcut Stok'),
+                sanitizeCSVCell('Birim'),
+                sanitizeCSVCell('1 Palet Adet'),
+                sanitizeCSVCell('1 m2 Taş Adedi')
+            ].join(sep) + '\n';
+
+            appData.products.forEach(p => {
+                const kat = p.category === 'briket' ? 'Briket' : 'Parke Taşı';
+                const unit = getProductUnit(p);
+                const sqmVal = isPieceUnit(p) ? '-' : formatTR(p.perSqm);
+                csv += [
+                    sanitizeCSVCell(p.name),
+                    sanitizeCSVCell(kat),
+                    sanitizeCSVCell(formatTR(p.stock)),
+                    sanitizeCSVCell(unit),
+                    sanitizeCSVCell(formatTR(p.perPallet)),
+                    sanitizeCSVCell(sqmVal)
+                ].join(sep) + '\n';
+            });
+
+            csv += `\n${sanitizeCSVCell('ÜRETİM VE SATIŞ HAREKET GEÇMİŞİ')}\n`;
+            csv += [
+                sanitizeCSVCell('Tarih Saat'),
+                sanitizeCSVCell('İşlem Türü'),
+                sanitizeCSVCell('Ürün Adı'),
+                sanitizeCSVCell('Miktar'),
+                sanitizeCSVCell('Birim'),
+                sanitizeCSVCell('Detay'),
+                sanitizeCSVCell('Not')
+            ].join(sep) + '\n';
+
+            appData.history.forEach(h => {
+                const tur = h.type === 'IN' ? 'Üretim' : 'Satış';
+                csv += [
+                    sanitizeCSVCell(h.timestamp),
+                    sanitizeCSVCell(tur),
+                    sanitizeCSVCell(h.productName),
+                    sanitizeCSVCell(formatTR(h.amount)),
+                    sanitizeCSVCell(h.unit),
+                    sanitizeCSVCell(h.detail || ''),
+                    sanitizeCSVCell(h.note || '')
+                ].join(sep) + '\n';
+            });
+
+            window.lastGeneratedCSV = csv;
+            const dateStr = new Date().toISOString().slice(0, 10);
+            const fileName = `Univers_Stok_Raporu_${dateStr}.csv`;
+            window.lastGeneratedCSVName = fileName;
+
+            try {
+                const fileObj = new File([csv], fileName, { type: 'text/csv;charset=utf-8;' });
+                if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+                    navigator.share({
+                        files: [fileObj],
+                        title: 'Univers Stok Raporu'
+                    }).then(() => {
+                        showToast("Excel (.csv) raporu başarıyla paylaşıldı / kaydedildi!");
+                    }).catch(() => {
+                        openCSVFallbackOptions(csv, fileName);
+                    });
+                    return;
+                }
+            } catch (e) {
+                console.warn("Web Share desteklenmiyor, alternatif yöntem deneniyor:", e);
+            }
+
+            openCSVFallbackOptions(csv, fileName);
+        }
+
+        function openCSVFallbackOptions(csv, fileName) {
+            try {
+                const encodedUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+                const link = document.createElement('a');
+                link.setAttribute('href', encodedUri);
+                link.setAttribute('download', fileName);
+                link.style.display = 'none';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (err) {
+                console.error("Data URI indirme hatası:", err);
+            }
+
+            const fallbackBox = document.getElementById('csv-fallback-box');
+            if (fallbackBox) {
+                fallbackBox.classList.remove('hidden');
+            }
+            showToast("Rapor oluşturuldu! İndirme başlamazsa Ayarlar > Paylaş / Kopyala'yı kullanın.");
+        }
+
+        // ==========================================
+        // 7. ATOMİK AYAR KAYDI, YEDEKLEME VE SIFIRLAMA
+        // ==========================================
+        function renderSettingsForm() {
+            const briketList = document.getElementById('ayarlar-briket-list');
+            const parkeList = document.getElementById('ayarlar-parke-list');
+
+            briketList.innerHTML = '';
+            parkeList.innerHTML = '';
+
+            appData.products.forEach(prod => {
+                if (prod.category === 'briket') {
+                    briketList.innerHTML += `
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                            <span class="font-bold text-sm text-slate-800">${escapeHTML(prod.name)}</span>
+                            <div class="w-32">
+                                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">1 Palet (Tam Sayı)</label>
+                                <input type="text" inputmode="numeric" data-prod-id="${escapeHTML(prod.id)}" data-field="perPallet" value="${formatTR(prod.perPallet)}"
+                                    class="setting-input format-number w-full bg-white border border-slate-300 text-slate-900 text-sm font-bold rounded-lg p-2 text-right">
+                            </div>
+                        </div>
+                    `;
+                } else if (isPieceUnit(prod)) {
+                    parkeList.innerHTML += `
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="font-bold text-sm text-slate-800">${escapeHTML(prod.name)}</div>
+                                <div class="text-[10px] text-slate-500">Birim: Adet (Tam Sayı)</div>
+                            </div>
+                            <div class="w-32">
+                                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">1 Palet (Tam Sayı)</label>
+                                <input type="text" inputmode="numeric" data-prod-id="${escapeHTML(prod.id)}" data-field="perPallet" value="${formatTR(prod.perPallet)}"
+                                    class="setting-input format-number w-full bg-white border border-slate-300 text-slate-900 text-sm font-bold rounded-lg p-2 text-right">
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    parkeList.innerHTML += `
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                            <div class="font-bold text-sm text-slate-800">${escapeHTML(prod.name)}</div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">1 Palet (Tam Sayı)</label>
+                                    <input type="text" inputmode="numeric" data-prod-id="${escapeHTML(prod.id)}" data-field="perPallet" value="${formatTR(prod.perPallet)}"
+                                        class="setting-input format-number w-full bg-white border border-slate-300 text-slate-900 text-sm font-bold rounded-lg p-2">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">1 m² Taş Adedi</label>
+                                    <input type="text" inputmode="decimal" data-prod-id="${escapeHTML(prod.id)}" data-field="perSqm" value="${formatTR(prod.perSqm)}"
+                                        class="setting-input format-number w-full bg-white border border-slate-300 text-slate-900 text-sm font-bold rounded-lg p-2">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            attachNumberFormatters();
+        }
+
+        document.getElementById('form-ayarlar').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const pendingUpdates = [];
+
+            const inputs = document.querySelectorAll('.setting-input');
+            for (const input of inputs) {
+                const prodId = input.getAttribute('data-prod-id');
+                const field = input.getAttribute('data-field');
+                const prod = appData.products.find(p => p.id === prodId);
+                if (!prod) {
+                    showToast("Bilinmeyen ürün kaydı tespit edildi.", "error");
+                    return;
+                }
+
+                const val = parseTR(input.value);
+                if (field === 'perPallet') {
+                    if (!isPositiveInteger(val)) {
+                        showToast(`${prod.name} için palet içi adet pozitif tam sayı olmalıdır!`, "error");
+                        input.focus();
+                        return;
+                    }
+                } else if (field === 'perSqm') {
+                    if (!isPositiveNumber(val)) {
+                        showToast(`${prod.name} için 1 m² taş adedi 0'dan büyük olmalıdır!`, "error");
+                        input.focus();
+                        return;
+                    }
+                }
+                pendingUpdates.push({ prod, field, val });
+            }
+
+            const prevProducts = JSON.parse(JSON.stringify(appData.products));
+            for (const upd of pendingUpdates) {
+                upd.prod[upd.field] = upd.val;
+            }
+
+            if (!saveData()) {
+                appData.products = prevProducts;
+                return;
+            }
+
+            populateSelects();
+            renderStockLists();
+            renderStatusSummary();
+            showToast("Tüm kalıp ve palet ayarları doğrulandı ve kaydedildi!");
+        });
+
+        document.getElementById('btn-export').addEventListener('click', function () {
+            const jsonStr = JSON.stringify(appData, null, 2);
+            const tempInput = document.createElement('textarea');
+            tempInput.value = jsonStr;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast("Yedek verisi panoya kopyalandı!");
+            } catch (err) {
+                showToast("Kopyalama başarısız oldu.", "error");
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        document.getElementById('btn-import-toggle').addEventListener('click', function () {
+            document.getElementById('import-box').classList.toggle('hidden');
+        });
+
+        document.getElementById('btn-import-cancel').addEventListener('click', function () {
+            document.getElementById('import-box').classList.add('hidden');
+        });
+
+        document.getElementById('btn-import-apply').addEventListener('click', function () {
+            const raw = document.getElementById('import-json-input').value.trim();
+            if (!raw) {
+                showToast("Lütfen yedek kodunu yapıştırın.", "error");
+                return;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                const validation = validateAndSanitizeBackup(parsed);
+                if (!validation.valid) {
+                    showToast(`Yedek reddedildi: ${validation.error}`, "error");
+                    return;
+                }
+
+                if (corruptDataProtectionFailed) {
+                    const oldRaw = localStorage.getItem(STORAGE_KEY) || '';
+                    if (!oldRaw || !quarantineCorruptData(oldRaw)) {
+                        showToast("Eski bozuk veri güvenli biçimde yedeklenemedi. İçe aktarma durduruldu; önce ham veriyi kopyalayın.", "error");
+                        return;
+                    }
+                    corruptDataProtectionFailed = false;
+                }
+
+                const prevData = JSON.parse(JSON.stringify(appData));
+                appData = validation.data;
+                if (!saveData()) {
+                    appData = prevData;
+                    return;
+                }
+                let quarantineCleared = true;
+                try {
+                    localStorage.removeItem(CORRUPT_BACKUP_KEY);
+                    corruptDataProtectionFailed = false;
+                } catch (cleanupError) {
+                    quarantineCleared = false;
+                    console.error("Eski karantina yedeği temizlenemedi:", cleanupError);
+                }
+                const banner = document.getElementById('corrupt-data-banner');
+                if (banner && quarantineCleared) banner.classList.add('hidden');
+
+                document.getElementById('import-box').classList.add('hidden');
+                document.getElementById('import-json-input').value = '';
+                populateSelects();
+                renderStockLists();
+                renderStatusSummary();
+                renderSettingsForm();
+                renderHistoryList();
+                showToast(quarantineCleared
+                    ? "Yedek veriler doğrulandı ve başarıyla geri yüklendi!"
+                    : "Yedek geri yüklendi; ancak eski karantina uyarısı temizlenemedi.", quarantineCleared ? "success" : "error");
+            } catch (err) {
+                showToast("Hatalı JSON formatı! Yedek yüklenemedi.", "error");
+            }
+        });
+
+        document.getElementById('btn-reset-confirm').addEventListener('click', function () {
+            document.getElementById('reset-warning-box').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-reset-no').addEventListener('click', function () {
+            document.getElementById('reset-warning-box').classList.add('hidden');
+        });
+
+        document.getElementById('btn-reset-yes').addEventListener('click', function () {
+            const prevData = JSON.parse(JSON.stringify(appData));
+            const freshData = {
+                products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
+                history: []
+            };
+
+            appData = freshData;
+            if (!saveData()) {
+                appData = prevData;
+                return;
+            }
+
+            try {
+                localStorage.removeItem(CORRUPT_BACKUP_KEY);
+                corruptDataProtectionFailed = false;
+                const banner = document.getElementById('corrupt-data-banner');
+                if (banner) banner.classList.add('hidden');
+            } catch (e) {
+                console.error("Karantina alanı temizlenemedi:", e);
+            }
+
+            populateSelects();
+            renderStockLists();
+            renderStatusSummary();
+            renderSettingsForm();
+            renderHistoryList();
+            document.getElementById('reset-warning-box').classList.add('hidden');
+            showToast("Tüm veriler başarıyla sıfırlandı ve kaydedildi.");
+            switchTab('stok');
+        });
+
+        // ==========================================
+        // 8. ANDROID GERİ TUŞU & UYGULAMA BAŞLATMA
+        // ==========================================
+        function setupAndroidBackHandler() {
+            // Capacitor App eklentisi yüklüyse donanım geri tuşunu yakala
+            if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+                window.Capacitor.Plugins.App.addListener('backButton', function () {
+                    const picker = document.getElementById('product-picker-modal');
+                    if (picker && !picker.classList.contains('hidden')) {
+                        closeProductPicker();
+                        return;
+                    }
+                    if (currentTab !== 'stok') {
+                        switchTab('stok');
+                        return;
+                    }
+                    window.Capacitor.Plugins.App.exitApp();
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', function () {
+            const copyBackupButton = document.getElementById('btn-copy-corrupt-backup');
+            if (copyBackupButton) copyBackupButton.addEventListener('click', copyRawCorruptBackup);
+
+            const copyCsvBtn = document.getElementById('btn-copy-csv');
+            if (copyCsvBtn) {
+                copyCsvBtn.addEventListener('click', function () {
+                    if (!window.lastGeneratedCSV) return;
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = window.lastGeneratedCSV;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast("Excel (.csv) rapor içeriği panoya kopyalandı!");
+                    } catch (e) {
+                        showToast("Kopyalama başarısız oldu.", "error");
+                    }
+                    document.body.removeChild(tempInput);
+                });
+            }
+
+            const shareCsvBtn = document.getElementById('btn-share-csv');
+            if (shareCsvBtn) {
+                shareCsvBtn.addEventListener('click', function () {
+                    if (!window.lastGeneratedCSV) return;
+                    const fileName = window.lastGeneratedCSVName || 'Stok_Raporu.csv';
+                    try {
+                        const fileObj = new File([window.lastGeneratedCSV], fileName, { type: 'text/csv;charset=utf-8;' });
+                        if (navigator.share) {
+                            navigator.share({ files: [fileObj], title: 'Stok Raporu' }).catch(() => {});
+                            return;
+                        }
+                    } catch (e) {}
+                    const encodedUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(window.lastGeneratedCSV);
+                    window.open(encodedUri, '_blank');
+                });
+            }
+
+            setupAndroidBackHandler();
+            loadData();
+            attachNumberFormatters();
+            populateSelects();
+            renderStockLists();
+            renderStatusSummary();
+        });
+    </script>
+</body>
+</html>
