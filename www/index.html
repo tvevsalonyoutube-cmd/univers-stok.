@@ -709,6 +709,22 @@
                         <div id="ayarlar-parke-list" class="space-y-3"></div>
                     </div>
 
+                    <div>
+                        <h3 class="text-sm font-bold text-rose-700 uppercase tracking-wider border-b border-slate-200 pb-1.5 mb-3">Kritik Stok Uyarı Sınırları</h3>
+                        <div class="bg-rose-50/70 p-3.5 rounded-xl border border-rose-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Briket Minimum Uyarı Sınırı (Adet)</label>
+                                <input type="text" inputmode="numeric" id="ayarlar-briket-min" value="15.000"
+                                    class="format-number w-full bg-white border border-slate-300 text-slate-900 text-sm font-bold rounded-lg p-2">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Parke Taşı Minimum Uyarı Sınırı (m²)</label>
+                                <input type="text" inputmode="decimal" id="ayarlar-parke-min" value="1.500"
+                                    class="format-number w-full bg-white border border-slate-300 text-slate-900 text-sm font-bold rounded-lg p-2">
+                            </div>
+                        </div>
+                    </div>
+
                     <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition text-base">
                         Ayarları Doğrula ve Kaydet
                     </button>
@@ -738,6 +754,7 @@
                         <button type="button" onclick="document.getElementById('csv-fallback-box').classList.add('hidden')" class="text-xs font-bold text-emerald-700 underline">Kapat</button>
                     </div>
                     <p class="text-[11px] text-emerald-800">Cihaz otomatik indirmeyi engellerse aşağıdaki butonlarla raporu WhatsApp/Dosyalar'a paylaşabilir veya kopyalayabilirsiniz:</p>
+                    <textarea id="csv-preview-textarea" rows="3" readonly class="w-full bg-white border border-emerald-300 rounded-lg p-2 text-[10px] font-mono text-slate-800"></textarea>
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" id="btn-share-csv" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 px-3 rounded-lg transition">
                             Paylaş / Kaydet
@@ -946,21 +963,30 @@
             return isPieceUnit(product) ? 'Adet' : 'm²';
         }
 
-        // Düşük stok eşik kontrolü: Briketlerde 15.000 adet altı, Parke taşlarında (m²) 1.500 m² altı
+        const DEFAULT_THRESHOLDS = {
+            briketMin: 15000,
+            parkeMin: 1500
+        };
+
+        // Düşük stok eşik kontrolü: Kullanıcı tarafından Ayarlar'dan düzenlenebilir sınırlar
         function getLowStockStatus(product) {
             if (!product) return null;
-            if (product.category === 'briket' && product.stock < 15000) {
+            const thresholds = (appData && appData.thresholds) ? appData.thresholds : DEFAULT_THRESHOLDS;
+            const briketLimit = Number.isFinite(thresholds.briketMin) ? thresholds.briketMin : DEFAULT_THRESHOLDS.briketMin;
+            const parkeLimit = Number.isFinite(thresholds.parkeMin) ? thresholds.parkeMin : DEFAULT_THRESHOLDS.parkeMin;
+
+            if (product.category === 'briket' && briketLimit > 0 && product.stock < briketLimit) {
                 return {
                     isLow: true,
-                    thresholdText: '15.000 Adet altı',
-                    message: `⚠️ Düşük Stok Uyarısı: ${product.name} stoğu 15.000 Adet sınırının altına düştü! (Mevcut: ${formatTR(product.stock)} Adet)`
+                    thresholdText: `${formatTR(briketLimit)} Adet altı`,
+                    message: `⚠️ Düşük Stok Uyarısı: ${product.name} stoğu ${formatTR(briketLimit)} Adet sınırının altına düştü! (Mevcut: ${formatTR(product.stock)} Adet)`
                 };
             }
-            if (product.category === 'parke' && !isPieceUnit(product) && product.stock < 1500) {
+            if (product.category === 'parke' && !isPieceUnit(product) && parkeLimit > 0 && product.stock < parkeLimit) {
                 return {
                     isLow: true,
-                    thresholdText: '1.500 m² altı',
-                    message: `⚠️ Düşük Stok Uyarısı: ${product.name} stoğu 1.500 m² sınırının altına düştü! (Mevcut: ${formatTR(product.stock)} m²)`
+                    thresholdText: `${formatTR(parkeLimit)} m² altı`,
+                    message: `⚠️ Düşük Stok Uyarısı: ${product.name} stoğu ${formatTR(parkeLimit)} m² sınırının altına düştü! (Mevcut: ${formatTR(product.stock)} m²)`
                 };
             }
             return null;
@@ -974,7 +1000,8 @@
 
         let appData = {
             products: [],
-            history: []
+            history: [],
+            thresholds: { ...DEFAULT_THRESHOLDS }
         };
         let idCounter = 0;
         let corruptDataProtectionFailed = false;
@@ -1187,7 +1214,15 @@
                 valid: true,
                 data: {
                     products: sanitizedProducts,
-                    history: sanitizedHistory
+                    history: sanitizedHistory,
+                    thresholds: {
+                        briketMin: (parsed.thresholds && typeof parsed.thresholds.briketMin === 'number' && parsed.thresholds.briketMin >= 0 && Number.isInteger(parsed.thresholds.briketMin))
+                            ? parsed.thresholds.briketMin
+                            : DEFAULT_THRESHOLDS.briketMin,
+                        parkeMin: (parsed.thresholds && typeof parsed.thresholds.parkeMin === 'number' && parsed.thresholds.parkeMin >= 0)
+                            ? Number(parsed.thresholds.parkeMin.toFixed(2))
+                            : DEFAULT_THRESHOLDS.parkeMin
+                    }
                 }
             };
         }
@@ -1273,6 +1308,7 @@
                         corruptDataProtectionFailed = !protectedCopy;
                         appData.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
                         appData.history = [];
+                        appData.thresholds = { ...DEFAULT_THRESHOLDS };
                         if (banner) banner.classList.remove('hidden');
                         showToast(protectedCopy
                             ? `Bozuk veri ayrı yedek alana korundu. (${check.error})`
@@ -1285,6 +1321,7 @@
                     corruptDataProtectionFailed = !protectedCopy;
                     appData.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
                     appData.history = [];
+                    appData.thresholds = { ...DEFAULT_THRESHOLDS };
                     if (banner) banner.classList.remove('hidden');
                     showToast(protectedCopy
                         ? "Hafıza verisi bozuktu; ham veri ayrı yedek alana korundu."
@@ -1294,6 +1331,7 @@
             }
             appData.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
             appData.history = [];
+            appData.thresholds = { ...DEFAULT_THRESHOLDS };
             saveData();
         }
 
@@ -2305,8 +2343,15 @@
             const fileName = `Univers_Stok_Raporu_${dateStr}.csv`;
             window.lastGeneratedCSVName = fileName;
 
+            const previewArea = document.getElementById('csv-preview-textarea');
+            if (previewArea) {
+                previewArea.value = csv;
+            }
+
+            // 1. Blob tabanlı gerçek dosya nesnesi ile indirme + paylaşım (Android WebView'da 0 bayt sorununu önler)
             try {
-                const fileObj = new File([csv], fileName, { type: 'text/csv;charset=utf-8;' });
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const fileObj = new File([blob], fileName, { type: 'text/csv;charset=utf-8;' });
                 if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
                     navigator.share({
                         files: [fileObj],
@@ -2327,23 +2372,31 @@
 
         function openCSVFallbackOptions(csv, fileName) {
             try {
-                const encodedUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
-                link.setAttribute('href', encodedUri);
-                link.setAttribute('download', fileName);
+                link.href = url;
+                link.download = fileName;
                 link.style.display = 'none';
                 document.body.appendChild(link);
                 link.click();
-                document.body.removeChild(link);
+                setTimeout(() => {
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                }, 1500);
             } catch (err) {
-                console.error("Data URI indirme hatası:", err);
+                console.error("Blob indirme hatası:", err);
             }
 
             const fallbackBox = document.getElementById('csv-fallback-box');
             if (fallbackBox) {
                 fallbackBox.classList.remove('hidden');
             }
-            showToast("Rapor oluşturuldu! İndirme başlamazsa Ayarlar > Paylaş / Kopyala'yı kullanın.");
+            const previewArea = document.getElementById('csv-preview-textarea');
+            if (previewArea) {
+                previewArea.value = csv;
+            }
+            showToast("Rapor hazırlandı! Ayarlar > Paylaş / Kopyala kutusundan da alabilirsiniz.");
         }
 
         // ==========================================
@@ -2403,6 +2456,12 @@
                 }
             });
 
+            const thresholds = appData.thresholds || DEFAULT_THRESHOLDS;
+            const briketMinInput = document.getElementById('ayarlar-briket-min');
+            const parkeMinInput = document.getElementById('ayarlar-parke-min');
+            if (briketMinInput) briketMinInput.value = formatTR(thresholds.briketMin);
+            if (parkeMinInput) parkeMinInput.value = formatTR(thresholds.parkeMin);
+
             attachNumberFormatters();
         }
 
@@ -2437,20 +2496,43 @@
                 pendingUpdates.push({ prod, field, val });
             }
 
+            const briketMinInput = document.getElementById('ayarlar-briket-min');
+            const parkeMinInput = document.getElementById('ayarlar-parke-min');
+            const newBriketMin = parseTR(briketMinInput.value);
+            const newParkeMin = parseTR(parkeMinInput.value);
+
+            if (!Number.isFinite(newBriketMin) || newBriketMin < 0 || !Number.isInteger(newBriketMin)) {
+                showToast("Briket minimum uyarı sınırı 0 veya pozitif tam sayı olmalıdır!", "error");
+                briketMinInput.focus();
+                return;
+            }
+            if (!Number.isFinite(newParkeMin) || newParkeMin < 0) {
+                showToast("Parke taşı minimum uyarı sınırı 0 veya pozitif bir sayı olmalıdır!", "error");
+                parkeMinInput.focus();
+                return;
+            }
+
             const prevProducts = JSON.parse(JSON.stringify(appData.products));
+            const prevThresholds = { ...(appData.thresholds || DEFAULT_THRESHOLDS) };
+
             for (const upd of pendingUpdates) {
                 upd.prod[upd.field] = upd.val;
             }
+            appData.thresholds = {
+                briketMin: newBriketMin,
+                parkeMin: Number(newParkeMin.toFixed(2))
+            };
 
             if (!saveData()) {
                 appData.products = prevProducts;
+                appData.thresholds = prevThresholds;
                 return;
             }
 
             populateSelects();
             renderStockLists();
             renderStatusSummary();
-            showToast("Tüm kalıp ve palet ayarları doğrulandı ve kaydedildi!");
+            showToast("Tüm kalıp, palet ve kritik stok uyarı ayarları kaydedildi!");
         });
 
         document.getElementById('btn-export').addEventListener('click', function () {
@@ -2690,7 +2772,8 @@
             const prevData = JSON.parse(JSON.stringify(appData));
             const freshData = {
                 products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
-                history: []
+                history: [],
+                thresholds: { ...DEFAULT_THRESHOLDS }
             };
 
             appData = freshData;
@@ -2754,36 +2837,57 @@
 
             const copyCsvBtn = document.getElementById('btn-copy-csv');
             if (copyCsvBtn) {
-                copyCsvBtn.addEventListener('click', function () {
-                    if (!window.lastGeneratedCSV) return;
-                    const tempInput = document.createElement('textarea');
-                    tempInput.value = window.lastGeneratedCSV;
-                    document.body.appendChild(tempInput);
-                    tempInput.select();
-                    try {
-                        document.execCommand('copy');
-                        showToast("Excel (.csv) rapor içeriği panoya kopyalandı!");
-                    } catch (e) {
-                        showToast("Kopyalama başarısız oldu.", "error");
+                copyCsvBtn.addEventListener('click', async function () {
+                    const textToCopy = window.lastGeneratedCSV || (document.getElementById('csv-preview-textarea') ? document.getElementById('csv-preview-textarea').value : '');
+                    if (!textToCopy) {
+                        showToast("Önce Excel (.csv) İndir butonuna basın.", "error");
+                        return;
                     }
-                    document.body.removeChild(tempInput);
+                    try {
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            await navigator.clipboard.writeText(textToCopy);
+                            showToast("Excel (.csv) rapor içeriği panoya kopyalandı!");
+                            return;
+                        }
+                    } catch (e) {}
+
+                    const previewArea = document.getElementById('csv-preview-textarea');
+                    if (previewArea) {
+                        previewArea.classList.remove('hidden');
+                        previewArea.focus();
+                        previewArea.select();
+                        previewArea.setSelectionRange(0, 999999);
+                        try {
+                            document.execCommand('copy');
+                            showToast("Excel (.csv) rapor içeriği panoya kopyalandı!");
+                            return;
+                        } catch (err) {}
+                    }
+                    showToast("Otomatik kopyalama engellendi, kutudaki metni seçip kopyalayabilirsiniz.", "error");
                 });
             }
 
             const shareCsvBtn = document.getElementById('btn-share-csv');
             if (shareCsvBtn) {
                 shareCsvBtn.addEventListener('click', function () {
-                    if (!window.lastGeneratedCSV) return;
+                    const textToShare = window.lastGeneratedCSV || '';
+                    if (!textToShare) return;
                     const fileName = window.lastGeneratedCSVName || 'Stok_Raporu.csv';
                     try {
-                        const fileObj = new File([window.lastGeneratedCSV], fileName, { type: 'text/csv;charset=utf-8;' });
-                        if (navigator.share) {
+                        const blob = new Blob([textToShare], { type: 'text/csv;charset=utf-8;' });
+                        const fileObj = new File([blob], fileName, { type: 'text/csv;charset=utf-8;' });
+                        if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
                             navigator.share({ files: [fileObj], title: 'Stok Raporu' }).catch(() => {});
                             return;
                         }
+                        if (navigator.share) {
+                            navigator.share({ title: 'Univers Stok Raporu', text: textToShare }).catch(() => {});
+                            return;
+                        }
                     } catch (e) {}
-                    const encodedUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent(window.lastGeneratedCSV);
-                    window.open(encodedUri, '_blank');
+                    const blob = new Blob([textToShare], { type: 'text/csv;charset=utf-8;' });
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, '_blank');
                 });
             }
 
