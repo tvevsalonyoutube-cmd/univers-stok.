@@ -33,6 +33,7 @@
         .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
         .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
         .flex-col { flex-direction: column; }
         .flex-wrap { flex-wrap: wrap; }
@@ -44,6 +45,7 @@
         .shrink-0 { flex-shrink: 0; }
         .min-w-0 { min-width: 0; }
         .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .whitespace-nowrap { white-space: nowrap; }
 
         .gap-1 { gap: 0.25rem; }
         .gap-1\.5 { gap: 0.375rem; }
@@ -59,12 +61,15 @@
         .space-y-6 > * + * { margin-top: 1.5rem; }
         .divide-y > * + * { border-top: 1px solid #f1f5f9; }
         .divide-slate-100 > * + * { border-color: #f1f5f9; }
+        .divide-amber-100 > * + * { border-color: #fef3c7; }
 
         .w-full { width: 100%; }
         .w-11\/12 { width: 91.666667%; }
+        .w-20 { width: 5rem; }
         .w-32 { width: 8rem; }
         .w-2\.5 { width: 0.625rem; }
         .h-2\.5 { height: 0.625rem; }
+        .h-1\.5 { height: 0.375rem; }
         .h-2 { height: 0.5rem; }
         .h-3\.5 { height: 0.875rem; }
         .w-3\.5 { width: 0.875rem; }
@@ -78,8 +83,11 @@
         .w-10 { width: 2.5rem; }
         .h-11 { height: 2.75rem; }
         .w-11 { width: 2.75rem; }
+        .h-12 { height: 3rem; }
+        .w-12 { width: 3rem; }
         .h-16 { height: 4rem; }
         .object-cover { object-fit: cover; }
+        .max-w-sm { max-width: 24rem; }
         .max-w-md { max-width: 28rem; }
         .max-w-3xl { max-width: 48rem; }
         .max-h-\[60vh\] { max-height: 60vh; }
@@ -91,6 +99,7 @@
         .ml-2 { margin-left: 0.5rem; }
         .mt-0\.5 { margin-top: 0.125rem; }
         .mt-1 { margin-top: 0.25rem; }
+        .mt-1\.5 { margin-top: 0.375rem; }
         .mt-2 { margin-top: 0.5rem; }
         .mb-0\.5 { margin-bottom: 0.125rem; }
         .mb-1 { margin-bottom: 0.25rem; }
@@ -125,6 +134,7 @@
         .pt-0 { padding-top: 0; }
         .pt-0\.5 { padding-top: 0.125rem; }
         .pt-1 { padding-top: 0.25rem; }
+        .pt-1\.5 { padding-top: 0.375rem; }
         .pt-2 { padding-top: 0.5rem; }
         .pt-4 { padding-top: 1rem; }
         .pb-1\.5 { padding-bottom: 0.375rem; }
@@ -142,6 +152,7 @@
         .z-30 { z-index: 30; }
         .z-40 { z-index: 40; }
         .z-50 { z-index: 50; }
+        .z-60 { z-index: 60; }
         .overflow-hidden { overflow: hidden; }
         .overflow-y-auto { overflow-y: auto; }
         .pointer-events-none { pointer-events: none; }
@@ -157,12 +168,16 @@
         .bg-slate-900 { background-color: #0f172a; }
         .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
         .bg-amber-50 { background-color: #fffbeb; }
+        .bg-amber-50\/60 { background-color: rgba(255, 251, 235, 0.6); }
         .bg-amber-50\/70 { background-color: rgba(255, 251, 235, 0.7); }
         .bg-amber-50\/80 { background-color: rgba(255, 251, 235, 0.8); }
         .bg-amber-100 { background-color: #fef3c7; }
+        .bg-amber-200 { background-color: #fde68a; }
         .bg-amber-500 { background-color: #f59e0b; }
+        .bg-amber-600 { background-color: #d97706; }
         .bg-amber-700 { background-color: #b45309; }
         .bg-blue-50 { background-color: #eff6ff; }
+        .bg-blue-100 { background-color: #dbeafe; }
         .bg-blue-600 { background-color: #2563eb; }
         .bg-emerald-50 { background-color: #ecfdf5; }
         .bg-emerald-100 { background-color: #d1fae5; }
@@ -178,6 +193,9 @@
         .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
         .hover\:bg-slate-700:hover { background-color: #334155; }
         .hover\:bg-slate-800:hover { background-color: #1e293b; }
+        .hover\:bg-amber-50:hover { background-color: #fffbeb; }
+        .hover\:bg-amber-100:hover { background-color: #fef3c7; }
+        .hover\:bg-amber-700:hover { background-color: #b45309; }
         .hover\:bg-emerald-100:hover { background-color: #d1fae5; }
         .hover\:bg-emerald-700:hover { background-color: #047857; }
         .hover\:bg-rose-50:hover { background-color: #fff1f2; }
@@ -230,6 +248,7 @@
         .tracking-tight { letter-spacing: -0.025em; }
         .tracking-wider { letter-spacing: 0.05em; }
         .leading-tight { line-height: 1.25; }
+        .leading-relaxed { line-height: 1.625; }
         .text-left { text-align: left; }
         .text-right { text-align: right; }
         .text-center { text-align: center; }
@@ -404,11 +423,28 @@
                 </button>
             </div>
 
+            <!-- KURUMA / HAZIR DEĞİL TAKİP BÖLÜMÜ (HER PARTİ BAĞIMSIZ SÜRELİ) -->
+            <div id="section-curing-stocks" class="hidden bg-white rounded-2xl shadow-sm border border-amber-300 overflow-hidden">
+                <div class="bg-amber-50 px-4 py-3 border-b border-amber-200 flex justify-between items-center gap-2 cursor-pointer" onclick="toggleAccordion('curing-stock-list', 'icon-curing')">
+                    <h2 class="font-bold text-amber-900 flex items-center gap-2 text-sm min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                        <span class="truncate">Kurumada Bekleyen Partiler</span>
+                    </h2>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="curing-badge-count" class="bg-amber-500 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full whitespace-nowrap">0 Parti</span>
+                        <svg id="icon-curing" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-700 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </div>
+                <div id="curing-stock-list" class="divide-y divide-amber-100"></div>
+            </div>
+
             <div id="section-briket-stocks" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center cursor-pointer" onclick="toggleAccordion('briket-stock-list', 'icon-briket')">
                     <h2 class="font-bold text-slate-800 flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                        Briket Stokları (Hollow & Solid)
+                        Hazır Briket Stokları
                     </h2>
                     <div class="flex items-center gap-2">
                         <span class="text-xs text-slate-500 font-medium">Birim: Adet</span>
@@ -424,7 +460,7 @@
                 <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center cursor-pointer" onclick="toggleAccordion('parke-stock-list', 'icon-parke')">
                     <h2 class="font-bold text-slate-800 flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-                        Parke Taşı Stokları
+                        Hazır Parke Taşı Stokları
                     </h2>
                     <div class="flex items-center gap-2">
                         <span class="text-xs text-slate-500 font-medium">Birim: m² / Adet</span>
@@ -439,31 +475,35 @@
 
         <!-- SEKME 1.5: STOK DURUMU ÖZETİ & ANALİZ -->
         <section id="tab-durum" class="hidden space-y-4">
-            <div class="grid grid-cols-2 gap-2.5">
-                <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
-                    <div class="text-[11px] font-semibold text-emerald-600">Toplam Üretim</div>
-                    <div id="durum-islem-uretim" class="text-base font-extrabold text-emerald-700 mt-0.5">0 İşlem</div>
+            <div class="grid grid-cols-3 gap-2">
+                <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm">
+                    <div class="text-[10px] font-semibold text-amber-600">Kurumada Bekleyen</div>
+                    <div id="durum-islem-kuruma" class="text-sm font-extrabold text-amber-700 mt-0.5">0 Parti</div>
                 </div>
-                <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
-                    <div class="text-[11px] font-semibold text-rose-600">Toplam Satış</div>
-                    <div id="durum-islem-satis" class="text-base font-extrabold text-rose-700 mt-0.5">0 İşlem</div>
+                <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm">
+                    <div class="text-[10px] font-semibold text-emerald-600">Hazır Üretim</div>
+                    <div id="durum-islem-uretim" class="text-sm font-extrabold text-emerald-700 mt-0.5">0 İşlem</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm">
+                    <div class="text-[10px] font-semibold text-rose-600">Toplam Satış</div>
+                    <div id="durum-islem-satis" class="text-sm font-extrabold text-rose-700 mt-0.5">0 İşlem</div>
                 </div>
             </div>
 
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center">
                     <h2 class="font-bold text-slate-800 text-sm">Ürün Bazlı Stok Durumu</h2>
-                    <span class="text-[11px] text-slate-500 font-medium">Palet & Miktar Özeti</span>
+                    <span class="text-[11px] text-slate-500 font-medium">Hazır & Kuruma Özeti</span>
                 </div>
                 <div id="durum-urun-ozet-listesi" class="divide-y divide-slate-100 p-4 space-y-3"></div>
             </div>
         </section>
 
-        <!-- SEKME 2: ÜRETİM GİRİŞİ (STOK EKLE) -->
+        <!-- SEKME 2: ÜRETİM GİRİŞİ (STOK EKLE / KURUMAYA AL) -->
         <section id="tab-uretim" class="hidden space-y-4">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
                 <h2 class="font-bold text-lg text-slate-800 mb-1">Stok & Üretim Girişi</h2>
-                <p class="text-xs text-slate-500 mb-4">Palet sayısı ile üretim hesaplayabilir veya elinizdeki stoğu doğrudan ekleyebilirsiniz.</p>
+                <p class="text-xs text-slate-500 mb-4">Her üretim kendi üretildiği gün/saat ve kuruma süresine göre bağımsız bir parti olarak kaydedilir.</p>
 
                 <div class="bg-slate-100 p-1 rounded-xl grid grid-cols-2 gap-1 mb-4">
                     <button type="button" onclick="setUretimEntryMode('palet')" id="mode-btn-palet" class="bg-white text-slate-900 shadow-sm py-2 px-3 rounded-lg text-xs font-bold transition">
@@ -515,9 +555,36 @@
 
                     <div id="uretim-manuel-fields" class="hidden space-y-3">
                         <div>
-                            <label id="uretim-manuel-label" class="block text-sm font-semibold text-slate-700 mb-1.5">Stoğa Eklenecek Miktar (Adet)</label>
+                            <label id="uretim-manuel-label" class="block text-sm font-semibold text-slate-700 mb-1.5">Üretilen Miktar (Adet)</label>
                             <input type="text" inputmode="decimal" id="uretim-manuel-miktar" placeholder="Örn: 3.000"
                                 class="format-number w-full bg-slate-50 border border-slate-300 text-slate-900 text-lg font-bold rounded-xl block p-3">
+                        </div>
+                    </div>
+
+                    <!-- KURUMA SÜRESİ / HAZIR DURUMU SEÇİMİ -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label class="text-sm font-bold text-slate-800">Ürün Durumu & Kuruma Süresi</label>
+                            <span id="uretim-hazir-tarih-etiket" class="text-[11px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">3 Gün Sonra Hazır</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            <button type="button" onclick="setCuringDays(0)" id="cure-btn-0" class="cure-day-btn py-2 px-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-600 transition">
+                                Hemen Hazır
+                            </button>
+                            <button type="button" onclick="setCuringDays(2)" id="cure-btn-2" class="cure-day-btn py-2 px-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-600 transition">
+                                2 Gün
+                            </button>
+                            <button type="button" onclick="setCuringDays(3)" id="cure-btn-3" class="cure-day-btn py-2 px-1.5 rounded-lg text-xs font-bold border border-amber-500 bg-amber-50 text-amber-900 transition">
+                                3 Gün
+                            </button>
+                            <button type="button" onclick="setCuringDays(5)" id="cure-btn-5" class="cure-day-btn py-2 px-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-600 transition">
+                                5 Gün
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-1">
+                            <label class="text-xs font-semibold text-slate-600">Özel Gün Sayısı (0 = Hemen Hazır):</label>
+                            <input type="text" inputmode="numeric" id="uretim-kuruma-gun" value="3"
+                                class="w-20 bg-white border border-slate-300 text-slate-900 text-sm font-bold rounded-lg p-1.5 text-center">
                         </div>
                     </div>
 
@@ -525,22 +592,22 @@
                         <div class="text-xs font-semibold text-amber-800 uppercase tracking-wider mb-1">İşlem Özeti</div>
                         <div id="uretim-formul" class="text-sm text-amber-900 font-medium mb-2">Palet sayısı giriniz...</div>
                         <div class="flex items-baseline justify-between border-t border-amber-200/60 pt-2">
-                            <span class="text-sm text-amber-800">Stoğa Eklenecek Net Miktar:</span>
+                            <span id="uretim-sonuc-etiket" class="text-sm text-amber-800">Kurumaya Alınacak (Hazır Değil):</span>
                             <span id="uretim-sonuc" class="text-xl font-bold text-amber-700">0</span>
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Not / Açıklama (İsteğe Bağlı)</label>
-                        <input type="text" id="uretim-not" placeholder="Örn: Depo sayımı / Sabah vardiyası"
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Parti / Vardiya Notu (İsteğe Bağlı)</label>
+                        <input type="text" id="uretim-not" placeholder="Örn: Pazartesi sabah üretimi / 2. Saha"
                             class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-xl block p-3">
                     </div>
 
-                    <button type="submit" id="uretim-submit-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-base">
+                    <button type="submit" id="uretim-submit-btn" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-base">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
                         </svg>
-                        Üretimi Kaydet ve Stoğa Ekle
+                        Hazır Değil Olarak Kaydet (3 Gün Kuruma)
                     </button>
                 </form>
             </div>
@@ -550,7 +617,7 @@
         <section id="tab-satis" class="hidden space-y-4">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
                 <h2 class="font-bold text-lg text-slate-800 mb-1">Satış / Stok Çıkışı</h2>
-                <p class="text-xs text-slate-500 mb-4">Doğrudan miktar girerek veya palet sayısı hesaplatarak stoktan düşün.</p>
+                <p class="text-xs text-slate-500 mb-4">Yalnızca kuruması tamamlanmış (Hazır) stoklardan satış düşebilirsiniz.</p>
 
                 <div class="bg-slate-100 p-1 rounded-xl grid grid-cols-2 gap-1 mb-4">
                     <button type="button" onclick="setSatisEntryMode('miktar')" id="satis-mode-btn-miktar" class="bg-white text-slate-900 shadow-sm py-2 px-3 rounded-lg text-xs font-bold transition">
@@ -588,7 +655,7 @@
                     </div>
 
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex justify-between items-center">
-                        <span class="text-sm text-slate-600 font-medium">Mevcut Depo Stoğu:</span>
+                        <span class="text-sm text-slate-600 font-medium">Satışa Hazır Stok:</span>
                         <span id="satis-mevcut-stok" class="text-base font-bold text-slate-900">0</span>
                     </div>
 
@@ -878,6 +945,33 @@
         </div>
     </div>
 
+    <!-- Kuruma & İşlem Onay Penceresi -->
+    <div id="confirm-action-modal" class="fixed inset-0 z-60 hidden flex items-center justify-center p-4">
+        <div onclick="closeConfirmModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition"></div>
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm p-5 space-y-4 relative z-60">
+            <div class="flex items-start gap-3">
+                <div id="confirm-modal-icon" class="h-11 w-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h3 id="confirm-modal-title" class="font-extrabold text-slate-900 text-base leading-tight">Emin misiniz?</h3>
+                    <p id="confirm-modal-message" class="text-xs text-slate-600 mt-1.5 leading-relaxed">Bu işlem geri alınamaz.</p>
+                </div>
+            </div>
+            <div id="confirm-modal-detail" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 font-medium hidden"></div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="closeConfirmModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-xl text-xs transition active:scale-95">
+                    Vazgeç
+                </button>
+                <button type="button" id="confirm-modal-ok-btn" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs shadow-sm transition active:scale-95">
+                    Evet, Onayla
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Alt Navigasyon Çubuğu -->
     <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-40 nav-shadow">
         <div class="max-w-3xl mx-auto grid grid-cols-6 h-16">
@@ -924,6 +1018,8 @@
     <script>
         const STORAGE_KEY = 'briket_parke_stok_v1';
         const CORRUPT_BACKUP_KEY = 'briket_parke_stok_v1_corrupt_backup';
+        const DAY_MS = 24 * 60 * 60 * 1000;
+        const TURKISH_DAYS = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
 
         const DEFAULT_PRODUCTS = [
             { id: 'briket_4', name: '4 İnch Hollow', category: 'briket', subCategory: 'Hollow', perPallet: 14, perSqm: 1, stock: 0 },
@@ -983,10 +1079,14 @@
         let uretimEntryMode = 'palet';
         let satisEntryMode = 'miktar';
         let currentTab = 'stok';
+        let currentStockFilterCat = 'ALL';
+        let pendingConfirmAction = null;
 
         let appData = {
             products: [],
             history: [],
+            curing: [],
+            batchSeq: 0,
             thresholds: { ...DEFAULT_THRESHOLDS }
         };
         let idCounter = 0;
@@ -996,6 +1096,12 @@
             idCounter = (idCounter + 1) % 1000;
             const rand = Math.floor(Math.random() * 1000);
             return `${Date.now()}_${String(idCounter).padStart(3, '0')}_${String(rand).padStart(3, '0')}`;
+        }
+
+        function getNextBatchNo() {
+            const current = (typeof appData.batchSeq === 'number' && Number.isFinite(appData.batchSeq)) ? appData.batchSeq : 0;
+            appData.batchSeq = current + 1;
+            return appData.batchSeq;
         }
 
         function extractTimestampFromId(id) {
@@ -1037,10 +1143,87 @@
             return typeof num === 'number' && Number.isFinite(num) && num > 0;
         }
 
-        function getCurrentDateTimeTR() {
-            const now = new Date();
+        function formatDateTimeFromMs(ms) {
+            const d = new Date(ms);
             const pad = (n) => String(n).padStart(2, '0');
-            return `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()} - ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+            return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} - ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function formatDateWithWeekday(ms) {
+            const d = new Date(ms);
+            const pad = (n) => String(n).padStart(2, '0');
+            const dayName = TURKISH_DAYS[d.getDay()] || '';
+            return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${dayName} (${pad(d.getHours())}:${pad(d.getMinutes())})`;
+        }
+
+        function getCurrentDateTimeTR() {
+            return formatDateTimeFromMs(Date.now());
+        }
+
+        function formatElapsedTime(createdAtMs) {
+            const diff = Math.max(0, Date.now() - createdAtMs);
+            const totalMinutes = Math.floor(diff / (60 * 1000));
+            const totalHours = Math.floor(totalMinutes / 60);
+            const days = Math.floor(totalHours / 24);
+            const hours = totalHours % 24;
+            const mins = totalMinutes % 60;
+            if (days > 0 && hours > 0) return `${days} Gün ${hours} Saat Geçti`;
+            if (days > 0) return `${days} Gün Geçti`;
+            if (hours > 0) return `${hours} Saat ${mins} Dk Geçti`;
+            return `${mins} Dakika Geçti (Bugün)`;
+        }
+
+        function formatRemainingTime(readyAtMs) {
+            const diff = readyAtMs - Date.now();
+            if (diff <= 0) return "Hazır (Aktarılıyor)";
+            const totalMinutes = Math.ceil(diff / (60 * 1000));
+            const totalHours = Math.floor(totalMinutes / 60);
+            const days = Math.floor(totalHours / 24);
+            const hours = totalHours % 24;
+            const mins = totalMinutes % 60;
+            if (days > 0 && hours > 0) return `${days} Gün ${hours} Saat Kaldı`;
+            if (days > 0) return `${days} Gün Kaldı`;
+            if (hours > 0) return `${hours} Saat ${mins} Dk Kaldı`;
+            return `${mins} Dakika Kaldı`;
+        }
+
+        function openConfirmModal(options) {
+            const modal = document.getElementById('confirm-action-modal');
+            const titleEl = document.getElementById('confirm-modal-title');
+            const msgEl = document.getElementById('confirm-modal-message');
+            const detailEl = document.getElementById('confirm-modal-detail');
+            const okBtn = document.getElementById('confirm-modal-ok-btn');
+            const iconBox = document.getElementById('confirm-modal-icon');
+
+            titleEl.textContent = options.title || 'İşlemi Onayla';
+            msgEl.textContent = options.message || 'Bu işlemi gerçekleştirmek istediğinize emin misiniz?';
+
+            if (options.detail) {
+                detailEl.textContent = options.detail;
+                detailEl.classList.remove('hidden');
+            } else {
+                detailEl.classList.add('hidden');
+            }
+
+            if (options.type === 'success') {
+                iconBox.className = 'h-11 w-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0';
+                iconBox.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+                okBtn.className = 'w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs shadow-sm transition active:scale-95';
+            } else {
+                iconBox.className = 'h-11 w-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0';
+                iconBox.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>`;
+                okBtn.className = 'w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs shadow-sm transition active:scale-95';
+            }
+
+            okBtn.textContent = options.confirmText || 'Evet, Onayla';
+            pendingConfirmAction = options.onConfirm || null;
+            modal.classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-action-modal');
+            if (modal) modal.classList.add('hidden');
+            pendingConfirmAction = null;
         }
 
         function showToast(message, type = 'success') {
@@ -1062,7 +1245,7 @@
             window.toastTimer = setTimeout(() => {
                 container.classList.remove('opacity-100', 'toast-center');
                 container.classList.add('opacity-0', 'toast-hidden');
-            }, 3200);
+            }, 3400);
         }
 
         function attachNumberFormatters() {
@@ -1088,6 +1271,152 @@
                     if (this.id === 'satis-miktar' || this.id === 'satis-palet') calculateSalePreview();
                 });
             });
+        }
+
+        function processMaturedCuringItems(silent = false) {
+            if (!Array.isArray(appData.curing) || appData.curing.length === 0) return false;
+            const now = Date.now();
+            const stillCuring = [];
+            const matured = [];
+
+            for (const item of appData.curing) {
+                if (now >= item.readyAt) {
+                    matured.push(item);
+                } else {
+                    stillCuring.push(item);
+                }
+            }
+
+            if (matured.length === 0) return false;
+
+            matured.sort((a, b) => a.readyAt - b.readyAt);
+
+            const prevProducts = JSON.parse(JSON.stringify(appData.products));
+            const prevHistory = [...appData.history];
+            const prevCuring = [...appData.curing];
+
+            for (const item of matured) {
+                const prod = appData.products.find(p => p.id === item.productId);
+                if (!prod) continue;
+                const unit = getProductUnit(prod);
+                const newStock = Number((prod.stock + item.amount).toFixed(2));
+                prod.stock = newStock;
+                const batchTag = item.batchNo ? `Parti #${item.batchNo} • ` : '';
+
+                appData.history.unshift({
+                    id: generateUniqueId(),
+                    type: 'IN',
+                    productId: prod.id,
+                    productName: prod.name,
+                    amount: item.amount,
+                    unit: unit,
+                    detail: `${batchTag}Kuruma Tamamlandı (${item.curingDays} Gün) • ${item.detail} | Yeni Stok: ${formatTR(newStock)} ${unit}`,
+                    note: item.note || '',
+                    timestamp: formatDateTimeFromMs(item.readyAt)
+                });
+            }
+
+            appData.curing = stillCuring;
+
+            if (!saveData()) {
+                appData.products = prevProducts;
+                appData.history = prevHistory;
+                appData.curing = prevCuring;
+                return false;
+            }
+
+            if (!silent) {
+                showToast(`✅ Süresi dolan ${matured.length} parti otomatik olarak hazır stoğa eklendi!`);
+            }
+            return true;
+        }
+
+        function promptReleaseCuringItemNow(curingId) {
+            const item = appData.curing.find(c => String(c.id) === String(curingId));
+            if (!item) return;
+            const batchLabel = item.batchNo ? `Parti #${item.batchNo} - ` : '';
+            openConfirmModal({
+                type: 'success',
+                title: 'Şimdi Hazır Yapılsın mı?',
+                message: 'Kuruma süresi henüz dolmadan bu partiyi satışa hazır stoğa aktarmak istediğinize emin misiniz?',
+                detail: `${batchLabel}${item.productName} • Miktar: ${formatTR(item.amount)} ${item.unit}`,
+                confirmText: 'Evet, Stoğa Aktar',
+                onConfirm: () => executeReleaseCuringItemNow(curingId)
+            });
+        }
+
+        function executeReleaseCuringItemNow(curingId) {
+            const idx = appData.curing.findIndex(c => String(c.id) === String(curingId));
+            if (idx === -1) return;
+
+            const item = appData.curing[idx];
+            const prod = appData.products.find(p => p.id === item.productId);
+            if (!prod) return;
+
+            const prevProducts = JSON.parse(JSON.stringify(appData.products));
+            const prevHistory = [...appData.history];
+            const prevCuring = [...appData.curing];
+
+            const unit = getProductUnit(prod);
+            const newStock = Number((prod.stock + item.amount).toFixed(2));
+            prod.stock = newStock;
+            const batchTag = item.batchNo ? `Parti #${item.batchNo} • ` : '';
+
+            appData.history.unshift({
+                id: generateUniqueId(),
+                type: 'IN',
+                productId: prod.id,
+                productName: prod.name,
+                amount: item.amount,
+                unit: unit,
+                detail: `${batchTag}Erken Hazır Onaylandı • ${item.detail} | Yeni Stok: ${formatTR(newStock)} ${unit}`,
+                note: item.note || '',
+                timestamp: getCurrentDateTimeTR()
+            });
+
+            appData.curing.splice(idx, 1);
+
+            if (!saveData()) {
+                appData.products = prevProducts;
+                appData.history = prevHistory;
+                appData.curing = prevCuring;
+                return;
+            }
+
+            renderStockLists();
+            renderStatusSummary();
+            renderHistoryList();
+            populateSelects();
+            showToast(`✅ ${item.batchNo ? `Parti #${item.batchNo} - ` : ''}${prod.name} (${formatTR(item.amount)} ${unit}) hazır stoğa aktarıldı!`);
+        }
+
+        function promptCancelCuringItem(curingId) {
+            const item = appData.curing.find(c => String(c.id) === String(curingId));
+            if (!item) return;
+            const batchLabel = item.batchNo ? `Parti #${item.batchNo} - ` : '';
+            openConfirmModal({
+                type: 'danger',
+                title: 'Kuruma Kaydı İptal Edilsin mi?',
+                message: 'Dikkat! Bu parti kuruma listesinden tamamen silinecek ve hazır stoğa eklenmeyecek. İptal etmek istediğinize emin misiniz?',
+                detail: `${batchLabel}${item.productName} • Miktar: ${formatTR(item.amount)} ${item.unit} (${formatRemainingTime(item.readyAt)})`,
+                confirmText: 'Evet, İptal Et',
+                onConfirm: () => executeCancelCuringItem(curingId)
+            });
+        }
+
+        function executeCancelCuringItem(curingId) {
+            const idx = appData.curing.findIndex(c => String(c.id) === String(curingId));
+            if (idx === -1) return;
+            const prevCuring = [...appData.curing];
+            const removed = appData.curing[idx];
+            appData.curing.splice(idx, 1);
+            if (!saveData()) {
+                appData.curing = prevCuring;
+                return;
+            }
+            renderStockLists();
+            renderStatusSummary();
+            showToast(`${removed.batchNo ? `Parti #${removed.batchNo} - ` : ''}${removed.productName} kuruma kaydı iptal edildi.`);
         }
 
         function validateAndSanitizeBackup(parsed) {
@@ -1187,6 +1516,42 @@
                 });
             }
 
+            const sanitizedCuring = [];
+            let maxBatchNo = (typeof parsed.batchSeq === 'number' && Number.isFinite(parsed.batchSeq)) ? parsed.batchSeq : 0;
+
+            if (Array.isArray(parsed.curing)) {
+                parsed.curing.forEach((c, index) => {
+                    if (!c || typeof c !== 'object') return;
+                    if (typeof c.productId !== 'string' || !validIds.has(c.productId)) return;
+                    const defProd = DEFAULT_PRODUCTS.find(d => d.id === c.productId);
+                    if (!isPositiveNumber(c.amount)) return;
+                    if (isPieceUnit(defProd) && !Number.isInteger(c.amount)) return;
+                    const createdAt = (typeof c.createdAt === 'number' && Number.isFinite(c.createdAt)) ? c.createdAt : Date.now();
+                    const readyAt = (typeof c.readyAt === 'number' && Number.isFinite(c.readyAt)) ? c.readyAt : (createdAt + 3 * DAY_MS);
+                    const curingDays = (typeof c.curingDays === 'number' && Number.isFinite(c.curingDays)) ? c.curingDays : 3;
+                    const batchNo = (typeof c.batchNo === 'number' && Number.isInteger(c.batchNo) && c.batchNo > 0)
+                        ? c.batchNo
+                        : (parsed.curing.length - index);
+                    if (batchNo > maxBatchNo) maxBatchNo = batchNo;
+
+                    sanitizedCuring.push({
+                        id: (typeof c.id === 'string' && c.id) ? c.id.slice(0, 64) : generateUniqueId(),
+                        batchNo: batchNo,
+                        productId: defProd.id,
+                        productName: defProd.name,
+                        amount: Number(c.amount.toFixed(2)),
+                        unit: getProductUnit(defProd),
+                        detail: typeof c.detail === 'string' ? c.detail.slice(0, 200) : '',
+                        note: typeof c.note === 'string' ? c.note.slice(0, 200) : '',
+                        curingDays: curingDays,
+                        createdAt: createdAt,
+                        readyAt: readyAt,
+                        createdAtText: typeof c.createdAtText === 'string' ? c.createdAtText : formatDateTimeFromMs(createdAt),
+                        readyAtText: typeof c.readyAtText === 'string' ? c.readyAtText : formatDateTimeFromMs(readyAt)
+                    });
+                });
+            }
+
             const replayCheck = verifyHistoryConsistency(sanitizedProducts, sanitizedHistory);
             if (!replayCheck.valid) {
                 return { valid: false, error: replayCheck.error };
@@ -1197,6 +1562,8 @@
                 data: {
                     products: sanitizedProducts,
                     history: sanitizedHistory,
+                    curing: sanitizedCuring,
+                    batchSeq: maxBatchNo,
                     thresholds: {
                         briketMin: (parsed.thresholds && typeof parsed.thresholds.briketMin === 'number' && parsed.thresholds.briketMin >= 0 && Number.isInteger(parsed.thresholds.briketMin))
                             ? parsed.thresholds.briketMin
@@ -1302,6 +1669,8 @@
             return validateAndSanitizeBackup({
                 products: importedProducts,
                 history: importedHistory,
+                curing: [],
+                batchSeq: appData.batchSeq || 0,
                 thresholds: appData.thresholds || DEFAULT_THRESHOLDS
             });
         }
@@ -1359,7 +1728,6 @@
                 localStorage.setItem(CORRUPT_BACKUP_KEY, payload);
                 return true;
             } catch (e) {
-                console.error("Bozuk veri karantina alanına taşınamadı:", e);
                 return false;
             }
         }
@@ -1386,6 +1754,8 @@
                         corruptDataProtectionFailed = !protectedCopy;
                         appData.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
                         appData.history = [];
+                        appData.curing = [];
+                        appData.batchSeq = 0;
                         appData.thresholds = { ...DEFAULT_THRESHOLDS };
                         if (banner) banner.classList.remove('hidden');
                         showToast(protectedCopy
@@ -1398,6 +1768,8 @@
                     corruptDataProtectionFailed = !protectedCopy;
                     appData.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
                     appData.history = [];
+                    appData.curing = [];
+                    appData.batchSeq = 0;
                     appData.thresholds = { ...DEFAULT_THRESHOLDS };
                     if (banner) banner.classList.remove('hidden');
                     showToast("Hafıza verisi bozuktu; ham veri ayrı yedek alana korundu.", "error");
@@ -1406,6 +1778,8 @@
             }
             appData.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
             appData.history = [];
+            appData.curing = [];
+            appData.batchSeq = 0;
             appData.thresholds = { ...DEFAULT_THRESHOLDS };
             saveData();
         }
@@ -1452,6 +1826,7 @@
         }
 
         function switchTab(tabName) {
+            processMaturedCuringItems(false);
             currentTab = tabName;
             const tabs = ['stok', 'durum', 'uretim', 'satis', 'gecmis', 'ayarlar'];
             tabs.forEach(t => {
@@ -1489,6 +1864,7 @@
         }
 
         function filterStockCategory(cat) {
+            currentStockFilterCat = cat;
             document.querySelectorAll('.cat-filter-btn').forEach(btn => {
                 btn.className = "cat-filter-btn text-slate-600 hover:bg-slate-100 py-2 px-3 rounded-xl text-xs font-bold transition";
             });
@@ -1509,9 +1885,97 @@
                 briketSec.classList.add('hidden');
                 parkeSec.classList.remove('hidden');
             }
+            renderCuringList();
+        }
+
+        function renderCuringList() {
+            const section = document.getElementById('section-curing-stocks');
+            const listEl = document.getElementById('curing-stock-list');
+            const countBadge = document.getElementById('curing-badge-count');
+            if (!section || !listEl) return;
+
+            const filteredCuring = (appData.curing || [])
+                .filter(item => {
+                    if (currentStockFilterCat === 'ALL') return true;
+                    const prod = appData.products.find(p => p.id === item.productId);
+                    return prod && prod.category === currentStockFilterCat;
+                })
+                .sort((a, b) => a.readyAt - b.readyAt);
+
+            if (filteredCuring.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            countBadge.textContent = `${filteredCuring.length} Parti`;
+
+            listEl.innerHTML = filteredCuring.map((item, idx) => {
+                const remainText = formatRemainingTime(item.readyAt);
+                const elapsedText = formatElapsedTime(item.createdAt);
+                const producedDayFull = formatDateWithWeekday(item.createdAt);
+                const readyDayFull = formatDateWithWeekday(item.readyAt);
+                const batchLabel = item.batchNo ? `Parti #${item.batchNo}` : `Parti #${idx + 1}`;
+
+                const totalDuration = Math.max(1, item.readyAt - item.createdAt);
+                const elapsedMs = Math.max(0, Date.now() - item.createdAt);
+                const progressPct = Math.min(100, Math.max(0, Math.floor((elapsedMs / totalDuration) * 100)));
+
+                return `
+                    <div class="p-4 bg-amber-50/60 hover:bg-amber-50 transition space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="bg-slate-800 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">${escapeHTML(batchLabel)}</span>
+                                    <span class="bg-amber-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">HAZIR DEĞİL</span>
+                                    <span class="font-bold text-slate-900 text-sm">${escapeHTML(item.productName)}</span>
+                                </div>
+                                <div class="text-[11px] text-slate-600 mt-1">${escapeHTML(item.detail)} • <span class="font-semibold text-amber-900">Toplam Süre: ${item.curingDays} Gün</span></div>
+                                ${item.note ? `<div class="text-[11px] text-slate-500 italic">Not: ${escapeHTML(item.note)}</div>` : ''}
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="text-base font-extrabold text-amber-800">${formatTR(item.amount)} <span class="text-xs font-bold">${escapeHTML(item.unit)}</span></div>
+                                <div class="text-[10px] font-bold text-amber-800 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-md mt-0.5">⏳ ${escapeHTML(remainText)}</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-amber-200 rounded-xl p-2.5 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] border-b border-slate-100 pb-1.5">
+                                <span class="text-slate-500 font-medium">Üretildiği Gün:</span>
+                                <span class="font-bold text-slate-800">📅 ${escapeHTML(producedDayFull)}</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-[11px]">
+                                <div class="bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-200">
+                                    <div class="text-[10px] text-slate-500 font-semibold">Geçen Süre</div>
+                                    <div class="font-extrabold text-slate-800 mt-0.5">⏱️ ${escapeHTML(elapsedText)}</div>
+                                </div>
+                                <div class="bg-amber-50 rounded-lg px-2.5 py-1.5 border border-amber-200">
+                                    <div class="text-[10px] text-amber-800 font-semibold">Kalan Süre</div>
+                                    <div class="font-extrabold text-amber-900 mt-0.5">⏳ ${escapeHTML(remainText)}</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[10px] text-slate-500 mb-1">
+                                    <span>Kuruma İlerlemesi (%${progressPct})</span>
+                                    <span>Hazır Olma: <strong class="text-slate-700">${escapeHTML(readyDayFull)}</strong></span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                    <div class="bg-amber-500 h-1.5 rounded-full transition-all" style="width: ${progressPct}%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-end pt-0.5 gap-4 text-[11px]">
+                            <button type="button" data-action="release-curing" data-curing-id="${escapeHTML(String(item.id))}" class="text-emerald-700 font-bold underline">Şimdi Hazır Yap</button>
+                            <button type="button" data-action="cancel-curing" data-curing-id="${escapeHTML(String(item.id))}" class="text-rose-600 font-bold underline">İptal Et</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function renderStockLists() {
+            renderCuringList();
             const briketContainer = document.getElementById('briket-stock-list');
             const parkeContainer = document.getElementById('parke-stock-list');
 
@@ -1525,9 +1989,16 @@
                     : ((prod.stock * prod.perSqm) / prod.perPallet);
                 const lowStock = getLowStockStatus(prod);
 
+                const productCuringItems = (appData.curing || []).filter(c => c.productId === prod.id);
+                const curingAmount = productCuringItems.reduce((sum, c) => sum + c.amount, 0);
+
                 const subInfo = isPieceUnit(prod)
                     ? `1 Palet: ${formatTR(prod.perPallet)} Adet • ≈ ${formatTR(Math.floor(approxPallets))} Palet`
                     : `1 Palet: ${formatTR(prod.perPallet)} Adet • 1 m²: ${formatTR(prod.perSqm)} Adet • ≈ ${formatTR(Math.floor(approxPallets))} Palet`;
+
+                const curingBadge = curingAmount > 0
+                    ? `<div class="mt-1 inline-flex items-center gap-1 bg-amber-100 text-amber-900 border border-amber-200 px-2 py-0.5 rounded-md text-[10px] font-bold mr-1">⏳ ${productCuringItems.length} Parti Kurumada: ${formatTR(curingAmount)} ${escapeHTML(unit)}</div>`
+                    : '';
 
                 const warningBadge = lowStock
                     ? `<div class="mt-1 inline-flex items-center gap-1 bg-rose-100 text-rose-800 border border-rose-200 px-2 py-0.5 rounded-md text-[10px] font-bold">⚠️ Kritik Stok (${escapeHTML(lowStock.thresholdText)})</div>`
@@ -1541,9 +2012,9 @@
                         <div>
                             <div class="font-bold text-slate-800 text-sm">${escapeHTML(prod.name)}</div>
                             <div class="text-[11px] text-slate-500 mt-0.5">${escapeHTML(subInfo)}</div>
-                            ${warningBadge}
+                            <div class="flex flex-wrap items-center gap-1">${curingBadge}${warningBadge}</div>
                         </div>
-                        <div class="text-right">
+                        <div class="text-right shrink-0 ml-2">
                             <span class="text-base font-extrabold ${stockTextColor}">
                                 ${formatTR(prod.stock)}
                             </span>
@@ -1561,8 +2032,10 @@
         }
 
         function renderStatusSummary() {
+            const curingCount = (appData.curing || []).length;
             const uretimCount = appData.history.filter(h => h.type === 'IN').length;
             const satisCount = appData.history.filter(h => h.type === 'OUT').length;
+            document.getElementById('durum-islem-kuruma').textContent = `${curingCount} Parti`;
             document.getElementById('durum-islem-uretim').textContent = `${uretimCount} İşlem`;
             document.getElementById('durum-islem-satis').textContent = `${satisCount} İşlem`;
 
@@ -1574,13 +2047,16 @@
                 const pallets = isPieceUnit(p) ? (p.stock / p.perPallet) : ((p.stock * p.perSqm) / p.perPallet);
                 const pct = Math.min(100, Math.round((p.stock / maxStock) * 100));
                 const lowStock = getLowStockStatus(p);
+                const pCuring = (appData.curing || []).filter(c => c.productId === p.id);
+                const curingSum = pCuring.reduce((s, c) => s + c.amount, 0);
                 const barColor = lowStock ? 'bg-rose-600' : (p.category === 'briket' ? 'bg-amber-500' : 'bg-blue-600');
 
                 return `
                     <div class="pt-2 first:pt-0">
                         <div class="flex justify-between items-center text-xs mb-1">
-                            <span class="font-bold text-slate-800 flex items-center gap-1.5">
+                            <span class="font-bold text-slate-800 flex items-center gap-1.5 flex-wrap">
                                 ${escapeHTML(p.name)}
+                                ${curingSum > 0 ? `<span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">⏳ ${pCuring.length} Parti (+${formatTR(curingSum)})</span>` : ''}
                                 ${lowStock ? '<span class="text-[10px] font-bold text-rose-700 bg-rose-100 px-1.5 py-0.5 rounded">⚠️ Kritik</span>' : ''}
                             </span>
                             <span class="font-extrabold ${lowStock ? 'text-rose-600' : 'text-slate-900'}">${formatTR(p.stock)} ${escapeHTML(unit)} <span class="text-slate-400 font-normal">(≈ ${formatTR(Math.floor(pallets))} Palet)</span></span>
@@ -1647,8 +2123,8 @@
             if (!prod) return;
 
             const subText = isPieceUnit(prod)
-                ? `Mevcut Stok: ${formatTR(prod.stock)} Adet • 1 Palet: ${formatTR(prod.perPallet)} Adet`
-                : `Mevcut Stok: ${formatTR(prod.stock)} m² • 1 Palet: ${formatTR(prod.perPallet)} Adet (1 m² = ${formatTR(prod.perSqm)} Adet)`;
+                ? `Hazır Stok: ${formatTR(prod.stock)} Adet • 1 Palet: ${formatTR(prod.perPallet)} Adet`
+                : `Hazır Stok: ${formatTR(prod.stock)} m² • 1 Palet: ${formatTR(prod.perPallet)} Adet (1 m² = ${formatTR(prod.perSqm)} Adet)`;
 
             if (target === 'uretim') {
                 document.getElementById('uretim-urun').value = prod.id;
@@ -1689,7 +2165,7 @@
                         </div>
                         <div class="text-right">
                             <div class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
-                                Stok: ${formatTR(prod.stock)} ${escapeHTML(unit)}
+                                Hazır: ${formatTR(prod.stock)} ${escapeHTML(unit)}
                             </div>
                         </div>
                     </button>
@@ -1735,32 +2211,42 @@
             const manuelBtn = document.getElementById('mode-btn-manuel');
             const paletFields = document.getElementById('uretim-palet-fields');
             const manuelFields = document.getElementById('uretim-manuel-fields');
-            const submitBtn = document.getElementById('uretim-submit-btn');
 
             if (mode === 'palet') {
                 paletBtn.className = "bg-white text-slate-900 shadow-sm py-2 px-3 rounded-lg text-xs font-bold transition";
                 manuelBtn.className = "text-slate-600 hover:text-slate-900 py-2 px-3 rounded-lg text-xs font-bold transition";
                 paletFields.classList.remove('hidden');
                 manuelFields.classList.add('hidden');
-                submitBtn.innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
-                    </svg>
-                    Üretimi Kaydet ve Stoğa Ekle
-                `;
             } else {
                 manuelBtn.className = "bg-white text-slate-900 shadow-sm py-2 px-3 rounded-lg text-xs font-bold transition";
                 paletBtn.className = "text-slate-600 hover:text-slate-900 py-2 px-3 rounded-lg text-xs font-bold transition";
                 paletFields.classList.add('hidden');
                 manuelFields.classList.remove('hidden');
-                submitBtn.innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                    </svg>
-                    Manuel Miktarı Stoğa Ekle
-                `;
             }
             calculateProductionPreview();
+        }
+
+        function setCuringDays(days) {
+            const input = document.getElementById('uretim-kuruma-gun');
+            if (input) input.value = String(days);
+
+            document.querySelectorAll('.cure-day-btn').forEach(btn => {
+                btn.className = "cure-day-btn py-2 px-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-600 transition";
+            });
+            const activeBtn = document.getElementById(`cure-btn-${days}`);
+            if (activeBtn) {
+                activeBtn.className = days === 0
+                    ? "cure-day-btn py-2 px-1.5 rounded-lg text-xs font-bold border border-emerald-500 bg-emerald-50 text-emerald-800 transition"
+                    : "cure-day-btn py-2 px-1.5 rounded-lg text-xs font-bold border border-amber-500 bg-amber-50 text-amber-900 transition";
+            }
+            calculateProductionPreview();
+        }
+
+        function getSelectedCuringDays() {
+            const raw = document.getElementById('uretim-kuruma-gun').value.trim();
+            if (raw === '') return 0;
+            const n = parseInt(raw.replace(/[^0-9]/g, ''), 10);
+            return Number.isFinite(n) && n >= 0 ? n : 0;
         }
 
         function calculateProductionPreview() {
@@ -1769,8 +2255,38 @@
             if (!product) return;
 
             const unit = getProductUnit(product);
+            const curingDays = getSelectedCuringDays();
+            const badgeEl = document.getElementById('uretim-hazir-tarih-etiket');
+            const sonucEtiketEl = document.getElementById('uretim-sonuc-etiket');
+            const submitBtn = document.getElementById('uretim-submit-btn');
+
+            if (curingDays === 0) {
+                badgeEl.textContent = "Doğrudan Hazır Stok";
+                badgeEl.className = "text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md";
+                sonucEtiketEl.textContent = "Hazır Stoğa Eklenecek Net Miktar:";
+                submitBtn.className = "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-base";
+                submitBtn.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                    </svg>
+                    Üretimi Kaydet ve Hazır Stoğa Ekle
+                `;
+            } else {
+                const targetDateStr = formatDateWithWeekday(Date.now() + curingDays * DAY_MS);
+                badgeEl.textContent = `${curingDays} Gün Sonra (${targetDateStr})`;
+                badgeEl.className = "text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md";
+                sonucEtiketEl.textContent = `Yeni Parti Olarak Kurumaya Alınacak (${curingDays} Gün):`;
+                submitBtn.className = "w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-base";
+                submitBtn.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                    </svg>
+                    Hazır Değil Olarak Kaydet (${curingDays} Gün Kuruma)
+                `;
+            }
+
             document.getElementById('uretim-palet-ici').value = `${formatTR(product.perPallet)} Adet`;
-            document.getElementById('uretim-manuel-label').textContent = `Stoğa Eklenecek Miktar (${unit}${isPieceUnit(product) ? ' - Tam Sayı' : ''})`;
+            document.getElementById('uretim-manuel-label').textContent = `Üretilen Miktar (${unit}${isPieceUnit(product) ? ' - Tam Sayı' : ''})`;
 
             const formulEl = document.getElementById('uretim-formul');
             const sonucEl = document.getElementById('uretim-sonuc');
@@ -1803,8 +2319,7 @@
                     sonucEl.textContent = `0 ${unit}`;
                     return;
                 }
-                const newTotal = Number((product.stock + manuelAmount).toFixed(2));
-                formulEl.textContent = `Mevcut (${formatTR(product.stock)}) + Eklenecek (${formatTR(manuelAmount)}) = ${formatTR(newTotal)} ${unit}`;
+                formulEl.textContent = `${formatTR(manuelAmount)} ${unit} yeni üretim partisi kaydedilecek`;
                 sonucEl.textContent = `+${formatTR(manuelAmount)} ${unit}`;
             }
         }
@@ -1813,6 +2328,7 @@
             e.preventDefault();
             const prodId = document.getElementById('uretim-urun').value;
             const note = document.getElementById('uretim-not').value.trim();
+            const curingDays = getSelectedCuringDays();
 
             const product = appData.products.find(p => p.id === prodId);
             if (!product) return;
@@ -1846,7 +2362,47 @@
                     return;
                 }
                 addedAmount = Number(manuelAmount.toFixed(2));
-                detailText = `Doğrudan Manuel Stok Girişi (+${formatTR(addedAmount)} ${unit})`;
+                detailText = `Manuel Üretim Girişi (+${formatTR(addedAmount)} ${unit})`;
+            }
+
+            if (curingDays > 0) {
+                const nowMs = Date.now();
+                const readyMs = nowMs + (curingDays * DAY_MS);
+                const prevSeq = appData.batchSeq || 0;
+                const batchNo = getNextBatchNo();
+
+                const newCuringItem = {
+                    id: generateUniqueId(),
+                    batchNo: batchNo,
+                    productId: product.id,
+                    productName: product.name,
+                    amount: addedAmount,
+                    unit: unit,
+                    detail: detailText,
+                    note: note,
+                    curingDays: curingDays,
+                    createdAt: nowMs,
+                    readyAt: readyMs,
+                    createdAtText: formatDateTimeFromMs(nowMs),
+                    readyAtText: formatDateTimeFromMs(readyMs)
+                };
+
+                appData.curing.unshift(newCuringItem);
+                if (!saveData()) {
+                    appData.curing.shift();
+                    appData.batchSeq = prevSeq;
+                    return;
+                }
+
+                document.getElementById('uretim-palet').value = '';
+                document.getElementById('uretim-manuel-miktar').value = '';
+                document.getElementById('uretim-not').value = '';
+                populateSelects();
+                renderStockLists();
+                renderStatusSummary();
+                showToast(`⏳ Parti #${batchNo} (${product.name} +${formatTR(addedAmount)} ${unit}) "Hazır Değil" olarak eklendi. ${curingDays} gün sonra otomatik stoğa geçecek!`);
+                switchTab('stok');
+                return;
             }
 
             const prevStock = product.stock;
@@ -1872,7 +2428,9 @@
                 return;
             }
 
-            this.reset();
+            document.getElementById('uretim-palet').value = '';
+            document.getElementById('uretim-manuel-miktar').value = '';
+            document.getElementById('uretim-not').value = '';
             populateSelects();
             renderStockLists();
             renderStatusSummary();
@@ -1881,7 +2439,7 @@
             if (lowStockAfterProd) {
                 showToast(lowStockAfterProd.message, "error");
             } else {
-                showToast(`${product.name} stoğuna +${formatTR(addedAmount)} ${unit} eklendi!`);
+                showToast(`${product.name} hazır stoğuna +${formatTR(addedAmount)} ${unit} eklendi!`);
             }
             switchTab('stok');
         });
@@ -1964,7 +2522,7 @@
 
             const cleanSaleAmount = Number(saleAmount.toFixed(2));
             if (cleanSaleAmount > product.stock) {
-                showToast(`Yetersiz stok! Mevcut: ${formatTR(product.stock)} ${unit}`, "error");
+                showToast(`Yetersiz hazır stok! Mevcut: ${formatTR(product.stock)} ${unit}`, "error");
                 return;
             }
 
@@ -2119,7 +2677,21 @@
             }
         });
 
-        function deleteHistoryEntry(entryId) {
+        function promptDeleteHistoryEntry(entryId) {
+            const entry = appData.history.find(h => String(h.id) === String(entryId));
+            if (!entry) return;
+            const tur = entry.type === 'IN' ? 'Üretim / Giriş' : 'Satış / Çıkış';
+            openConfirmModal({
+                type: 'danger',
+                title: 'Hareket Kaydı Silinsin mi?',
+                message: 'Bu işlem geçmişten silinecek ve ürün stoğu kronolojik olarak yeniden hesaplanacaktır. Emin misiniz?',
+                detail: `${tur} • ${entry.productName} (${formatTR(entry.amount)} ${entry.unit})`,
+                confirmText: 'Evet, Sil',
+                onConfirm: () => executeDeleteHistoryEntry(entryId)
+            });
+        }
+
+        function executeDeleteHistoryEntry(entryId) {
             const targetId = String(entryId);
             const idx = appData.history.findIndex(h => String(h.id) === targetId);
             if (idx === -1) return;
@@ -2326,7 +2898,11 @@
             } else if (action === 'edit-history') {
                 openEditHistoryModal(actionButton.dataset.historyId || '');
             } else if (action === 'delete-history') {
-                deleteHistoryEntry(actionButton.dataset.historyId || '');
+                promptDeleteHistoryEntry(actionButton.dataset.historyId || '');
+            } else if (action === 'release-curing') {
+                promptReleaseCuringItemNow(actionButton.dataset.curingId || '');
+            } else if (action === 'cancel-curing') {
+                promptCancelCuringItem(actionButton.dataset.curingId || '');
             }
         });
 
@@ -2342,9 +2918,7 @@
                     showToast(successMsg);
                     return;
                 }
-            } catch (capClipErr) {
-                console.warn("Capacitor Clipboard hatası:", capClipErr);
-            }
+            } catch (capClipErr) {}
 
             try {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2475,9 +3049,7 @@
                     openCSVFallbackOptions(csv, fileName, true);
                     return;
                 }
-            } catch (nativeErr) {
-                console.warn("Capacitor Share/Filesystem hatası:", nativeErr);
-            }
+            } catch (nativeErr) {}
 
             try {
                 const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -2491,9 +3063,7 @@
                     openCSVFallbackOptions(csv, fileName, true);
                     return;
                 }
-            } catch (e) {
-                console.warn("Web Share desteklenmiyor:", e);
-            }
+            } catch (e) {}
 
             openCSVFallbackOptions(csv, fileName, false);
         }
@@ -2513,9 +3083,7 @@
                         document.body.removeChild(link);
                         URL.revokeObjectURL(url);
                     }, 1500);
-                } catch (err) {
-                    console.error("Blob indirme hatası:", err);
-                }
+                } catch (err) {}
             }
 
             const fallbackBox = document.getElementById('csv-fallback-box');
@@ -2720,6 +3288,7 @@
 
                 document.getElementById('import-box').classList.add('hidden');
                 document.getElementById('import-json-input').value = '';
+                processMaturedCuringItems(true);
                 populateSelects();
                 renderStockLists();
                 renderStatusSummary();
@@ -2744,6 +3313,8 @@
             const freshData = {
                 products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
                 history: [],
+                curing: [],
+                batchSeq: 0,
                 thresholds: { ...DEFAULT_THRESHOLDS }
             };
 
@@ -2773,6 +3344,11 @@
         function setupAndroidBackHandler() {
             if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
                 window.Capacitor.Plugins.App.addListener('backButton', function () {
+                    const confirmModal = document.getElementById('confirm-action-modal');
+                    if (confirmModal && !confirmModal.classList.contains('hidden')) {
+                        closeConfirmModal();
+                        return;
+                    }
                     const picker = document.getElementById('product-picker-modal');
                     if (picker && !picker.classList.contains('hidden')) {
                         closeProductPicker();
@@ -2798,8 +3374,37 @@
         }
 
         window.addEventListener('DOMContentLoaded', function () {
+            const confirmOkBtn = document.getElementById('confirm-modal-ok-btn');
+            if (confirmOkBtn) {
+                confirmOkBtn.addEventListener('click', function () {
+                    const actionFn = pendingConfirmAction;
+                    closeConfirmModal();
+                    if (typeof actionFn === 'function') {
+                        actionFn();
+                    }
+                });
+            }
+
             const copyBackupButton = document.getElementById('btn-copy-corrupt-backup');
             if (copyBackupButton) copyBackupButton.addEventListener('click', copyRawCorruptBackup);
+
+            const curingDaysInput = document.getElementById('uretim-kuruma-gun');
+            if (curingDaysInput) {
+                curingDaysInput.addEventListener('input', function () {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                    const val = this.value === '' ? 0 : parseInt(this.value, 10);
+                    document.querySelectorAll('.cure-day-btn').forEach(btn => {
+                        btn.className = "cure-day-btn py-2 px-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-600 transition";
+                    });
+                    const matchBtn = document.getElementById(`cure-btn-${val}`);
+                    if (matchBtn) {
+                        matchBtn.className = val === 0
+                            ? "cure-day-btn py-2 px-1.5 rounded-lg text-xs font-bold border border-emerald-500 bg-emerald-50 text-emerald-800 transition"
+                            : "cure-day-btn py-2 px-1.5 rounded-lg text-xs font-bold border border-amber-500 bg-amber-50 text-amber-900 transition";
+                    }
+                    calculateProductionPreview();
+                });
+            }
 
             const copyCsvBtn = document.getElementById('btn-copy-csv');
             if (copyCsvBtn) {
@@ -2824,16 +3429,34 @@
 
             setupAndroidBackHandler();
             loadData();
+            const newlyMatured = processMaturedCuringItems(true);
             attachNumberFormatters();
             populateSelects();
             renderStockLists();
             renderStatusSummary();
 
-            const lowItems = appData.products.filter(p => getLowStockStatus(p));
-            if (lowItems.length > 0) {
+            setInterval(() => {
+                if (processMaturedCuringItems(false)) {
+                    renderStockLists();
+                    renderStatusSummary();
+                    renderHistoryList();
+                    populateSelects();
+                } else if (currentTab === 'stok') {
+                    renderCuringList();
+                }
+            }, 60000);
+
+            if (newlyMatured) {
                 setTimeout(() => {
-                    showToast(`⚠️ Dikkat: ${lowItems.length} üründe kritik stok sınırı altında bakiye var!`, "error");
-                }, 600);
+                    showToast("✅ Kuruma süresi dolan partiler otomatik olarak hazır stoğa eklendi!");
+                }, 400);
+            } else {
+                const lowItems = appData.products.filter(p => getLowStockStatus(p));
+                if (lowItems.length > 0) {
+                    setTimeout(() => {
+                        showToast(`⚠️ Dikkat: ${lowItems.length} üründe kritik stok sınırı altında bakiye var!`, "error");
+                    }, 600);
+                }
             }
         });
     </script>
