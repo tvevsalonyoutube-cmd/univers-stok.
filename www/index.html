@@ -11,10 +11,6 @@
     <link rel="icon" type="image/png" href="icon.png">
     <link rel="apple-touch-icon" href="icon.png">
     <style>
-        /* =========================================================
-           100% İNTERNETSİZ GÖMÜLÜ CSS (HARİCİ CDN BAĞIMLILIĞI YOK)
-           Capacitor / Android WebView APK Paketlemeye Tam Uyumlu
-           ========================================================= */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
         body {
@@ -29,10 +25,10 @@
         button { cursor: pointer; background: transparent; border: none; }
         input[type="text"], textarea, select { user-select: text; }
 
-        /* Görünüm & Yerleşim */
         .hidden { display: none !important; }
         .block { display: block; }
         .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
         .grid { display: grid; }
         .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
         .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -49,7 +45,6 @@
         .min-w-0 { min-width: 0; }
         .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-        /* Boşluklar & Boyutlar */
         .gap-1 { gap: 0.25rem; }
         .gap-1\.5 { gap: 0.375rem; }
         .gap-2 { gap: 0.5rem; }
@@ -89,6 +84,7 @@
         .max-w-3xl { max-width: 48rem; }
         .max-h-\[60vh\] { max-height: 60vh; }
         .max-h-\[82vh\] { max-height: 82vh; }
+        .max-h-\[85vh\] { max-height: 85vh; }
         .mx-auto { margin-left: auto; margin-right: auto; }
         .mr-1 { margin-right: 0.25rem; }
         .ml-0\.5 { margin-left: 0.125rem; }
@@ -112,6 +108,7 @@
         .p-4 { padding: 1rem; }
         .p-5 { padding: 1.25rem; }
         .p-8 { padding: 2rem; }
+        .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
         .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
         .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
         .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
@@ -133,7 +130,6 @@
         .pb-1\.5 { padding-bottom: 0.375rem; }
         .pb-8 { padding-bottom: 2rem; }
 
-        /* Konumlandırma */
         .sticky { position: sticky; }
         .fixed { position: fixed; }
         .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
@@ -152,7 +148,6 @@
         .cursor-pointer { cursor: pointer; }
         .cursor-not-allowed { cursor: not-allowed; }
 
-        /* Renkler & Arka Planlar */
         .bg-white { background-color: #ffffff; }
         .bg-slate-50 { background-color: #f8fafc; }
         .bg-slate-50\/70 { background-color: rgba(248, 250, 252, 0.7); }
@@ -166,6 +161,7 @@
         .bg-amber-50\/80 { background-color: rgba(255, 251, 235, 0.8); }
         .bg-amber-100 { background-color: #fef3c7; }
         .bg-amber-500 { background-color: #f59e0b; }
+        .bg-amber-700 { background-color: #b45309; }
         .bg-blue-50 { background-color: #eff6ff; }
         .bg-blue-600 { background-color: #2563eb; }
         .bg-emerald-50 { background-color: #ecfdf5; }
@@ -184,12 +180,12 @@
         .hover\:bg-slate-800:hover { background-color: #1e293b; }
         .hover\:bg-emerald-100:hover { background-color: #d1fae5; }
         .hover\:bg-emerald-700:hover { background-color: #047857; }
+        .hover\:bg-rose-50:hover { background-color: #fff1f2; }
         .hover\:bg-rose-100:hover { background-color: #ffe4e6; }
         .hover\:bg-rose-700:hover { background-color: #be123c; }
         .hover\:bg-blue-100:hover { background-color: #dbeafe; }
         .hover\:bg-blue-700:hover { background-color: #1d4ed8; }
 
-        /* Metin & Tipografi */
         .text-white { color: #ffffff; }
         .text-slate-200 { color: #e2e8f0; }
         .text-slate-400 { color: #94a3b8; }
@@ -208,6 +204,7 @@
         .text-emerald-600 { color: #059669; }
         .text-emerald-700 { color: #047857; }
         .text-emerald-800 { color: #065f46; }
+        .text-emerald-900 { color: #064e3b; }
         .text-rose-600 { color: #e11d48; }
         .text-rose-700 { color: #be123c; }
         .text-rose-800 { color: #9f1239; }
@@ -237,7 +234,6 @@
         .text-right { text-align: right; }
         .text-center { text-align: center; }
 
-        /* Kenarlık & Köşeler */
         .border { border-width: 1px; border-style: solid; }
         .border-t { border-top-width: 1px; border-top-style: solid; }
         .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
@@ -248,24 +244,26 @@
         .border-amber-100 { border-color: #fef3c7; }
         .border-amber-200 { border-color: #fde68a; }
         .border-amber-200\/60 { border-color: rgba(253, 230, 138, 0.6); }
+        .border-amber-300 { border-color: #fcd34d; }
         .border-amber-500 { border-color: #f59e0b; }
         .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
         .border-blue-200 { border-color: #bfdbfe; }
         .border-blue-500 { border-color: #3b82f6; }
         .border-emerald-200 { border-color: #a7f3d0; }
+        .border-emerald-300 { border-color: #6ee7b7; }
         .border-emerald-500\/30 { border-color: rgba(16, 185, 129, 0.3); }
         .border-rose-200 { border-color: #fecdd3; }
         .border-rose-200\/60 { border-color: rgba(254, 205, 211, 0.6); }
         .border-rose-300 { border-color: #fda4af; }
         .border-rose-500 { border-color: #f43f5e; }
 
+        .rounded-md { border-radius: 0.375rem; }
         .rounded-lg { border-radius: 0.5rem; }
         .rounded-xl { border-radius: 0.75rem; }
         .rounded-2xl { border-radius: 1rem; }
         .rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
         .rounded-full { border-radius: 9999px; }
 
-        /* Gölge & Geçişler */
         .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
         .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
         .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
@@ -314,7 +312,6 @@
 </head>
 <body>
 
-    <!-- Üst Bilgi Çubuğu (Header) -->
     <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
         <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
@@ -385,10 +382,8 @@
         </div>
     </header>
 
-    <!-- Ana İçerik Alanı -->
     <main class="max-w-3xl mx-auto px-4 pt-4">
 
-        <!-- Bildirim / Mesaj Kutusu -->
         <div id="toast-container" class="fixed top-16 left-1/2 z-50 w-11/12 max-w-md pointer-events-none transition-all opacity-0 toast-hidden">
             <div id="toast-box" class="bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg flex items-center justify-between border border-slate-700">
                 <span id="toast-message" class="text-sm font-medium">İşlem başarılı</span>
@@ -409,7 +404,6 @@
                 </button>
             </div>
 
-            <!-- Briket Stokları Bölümü -->
             <div id="section-briket-stocks" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center cursor-pointer" onclick="toggleAccordion('briket-stock-list', 'icon-briket')">
                     <h2 class="font-bold text-slate-800 flex items-center gap-2">
@@ -426,7 +420,6 @@
                 <div id="briket-stock-list" class="divide-y divide-slate-100"></div>
             </div>
 
-            <!-- Parke Taşı Stokları Bölümü -->
             <div id="section-parke-stocks" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex justify-between items-center cursor-pointer" onclick="toggleAccordion('parke-stock-list', 'icon-parke')">
                     <h2 class="font-bold text-slate-800 flex items-center gap-2">
@@ -731,7 +724,6 @@
                 </form>
             </div>
 
-            <!-- Yedekleme ve Veri Sıfırlama -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
                 <h3 class="font-bold text-sm text-slate-800">Raporlama, Yedekleme & Geri Yükleme</h3>
                 <p class="text-xs text-slate-500">Excel (.csv) raporu indirebilir veya doğrulamalı JSON yedeğinizi aktarabilirsiniz.</p>
@@ -747,13 +739,12 @@
                     </button>
                 </div>
 
-                <!-- Mobil / APK Uyumlu Rapor Paylaşım & Kopyalama Kutusu -->
                 <div id="csv-fallback-box" class="hidden bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl space-y-2.5 mt-2">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-emerald-900">Excel (.csv) Raporu Hazırlandı</span>
                         <button type="button" onclick="document.getElementById('csv-fallback-box').classList.add('hidden')" class="text-xs font-bold text-emerald-700 underline">Kapat</button>
                     </div>
-                    <p class="text-[11px] text-emerald-800">Cihaz otomatik indirmeyi engellerse aşağıdaki butonlarla raporu WhatsApp/Dosyalar'a paylaşabilir veya kopyalayabilirsiniz:</p>
+                    <p class="text-[11px] text-emerald-800">Aşağıdaki butonlarla raporu WhatsApp/Dosyalar'a paylaşabilir veya panoya kopyalayabilirsiniz:</p>
                     <textarea id="csv-preview-textarea" rows="4" readonly onclick="this.focus();this.select();" style="resize:none;" class="w-full bg-white border border-emerald-300 rounded-lg p-2 text-[10px] font-mono text-slate-800"></textarea>
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" id="btn-share-csv" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 px-3 rounded-lg transition">
@@ -787,7 +778,6 @@
                     </div>
                 </div>
 
-                <!-- Bozuk Veri Kurtarma / Koruma Uyarısı -->
                 <div id="corrupt-data-banner" class="hidden bg-amber-100 border border-amber-300 p-3.5 rounded-xl mt-2 space-y-2">
                     <p class="text-xs text-amber-900 font-bold">⚠️ Hafızadaki veride tutarsızlık veya bozulma tespit edildi! Eski veriniz silinmedi ve koruma altına alındı.</p>
                     <p class="text-[11px] text-amber-800">Ham veriyi kopyalayarak inceleyebilir veya onay vererek sıfırdan başlatabilirsiniz.</p>
@@ -800,7 +790,7 @@
 
     </main>
 
-    <!-- Şık Özel Ürün Seçim Penceresi -->
+    <!-- Ürün Seçim Penceresi -->
     <div id="product-picker-modal" class="fixed inset-0 z-50 hidden">
         <div onclick="closeProductPicker()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition"></div>
         <div class="fixed bottom-0 left-0 right-0 max-w-3xl mx-auto bg-white rounded-t-3xl shadow-2xl border-t border-slate-200 flex flex-col max-h-[82vh]">
@@ -822,7 +812,7 @@
         </div>
     </div>
 
-    <!-- Geçmiş Filtre Seçim Penceresi (Şık Beyaz Kart Tasarımı) -->
+    <!-- Geçmiş Filtre Seçim Penceresi -->
     <div id="history-filter-modal" class="fixed inset-0 z-50 hidden">
         <div onclick="closeHistoryFilterPicker()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition"></div>
         <div class="fixed bottom-0 left-0 right-0 max-w-3xl mx-auto bg-white rounded-t-3xl shadow-2xl border-t border-slate-200 flex flex-col max-h-[82vh]">
@@ -932,9 +922,6 @@
     </nav>
 
     <script>
-        // ==========================================
-        // 1. VARSAYILAN ÜRÜN YAPISI VE VERİTABANI
-        // ==========================================
         const STORAGE_KEY = 'briket_parke_stok_v1';
         const CORRUPT_BACKUP_KEY = 'briket_parke_stok_v1_corrupt_backup';
 
@@ -968,7 +955,6 @@
             parkeMin: 1500
         };
 
-        // Düşük stok eşik kontrolü: Kullanıcı tarafından Ayarlar'dan düzenlenebilir sınırlar
         function getLowStockStatus(product) {
             if (!product) return null;
             const thresholds = (appData && appData.thresholds) ? appData.thresholds : DEFAULT_THRESHOLDS;
@@ -1021,9 +1007,6 @@
             return 0;
         }
 
-        // ==========================================
-        // 2. GÜVENLİK (XSS KAÇIŞI) & FORMATLAMA
-        // ==========================================
         function escapeHTML(str) {
             if (str === null || str === undefined) return '';
             return String(str)
@@ -1084,6 +1067,8 @@
 
         function attachNumberFormatters() {
             document.querySelectorAll('.format-number').forEach(input => {
+                if (input.dataset.formatterAttached === '1') return;
+                input.dataset.formatterAttached = '1';
                 input.addEventListener('input', function () {
                     const allowDecimal = this.getAttribute('inputmode') !== 'numeric';
                     let val = allowDecimal
@@ -1105,9 +1090,6 @@
             });
         }
 
-        // ==========================================
-        // 3. HAFIZA YÖNETİMİ & SIKI YEDEK DOĞRULAMA
-        // ==========================================
         function validateAndSanitizeBackup(parsed) {
             if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
                 return { valid: false, error: "Geçersiz JSON kök yapısı." };
@@ -1227,6 +1209,103 @@
             };
         }
 
+        function parseCSVBackupText(csvText) {
+            const cleanText = String(csvText || '').replace(/\uFEFF/g, '').trim();
+            const lines = cleanText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            if (lines.length < 3) {
+                return { valid: false, error: "CSV içeriği çok kısa veya geçersiz." };
+            }
+
+            function splitCSVRow(row) {
+                const result = [];
+                let cur = '';
+                let inQuotes = false;
+                for (let i = 0; i < row.length; i++) {
+                    const ch = row[i];
+                    if (ch === '"') {
+                        if (inQuotes && row[i + 1] === '"') {
+                            cur += '"';
+                            i++;
+                        } else {
+                            inQuotes = !inQuotes;
+                        }
+                    } else if (ch === ';' && !inQuotes) {
+                        result.push(cur.replace(/^'/, ''));
+                        cur = '';
+                    } else {
+                        cur += ch;
+                    }
+                }
+                result.push(cur.replace(/^'/, ''));
+                return result;
+            }
+
+            let mode = '';
+            const importedProducts = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            const importedHistory = [];
+
+            for (const line of lines) {
+                const cols = splitCSVRow(line);
+                const first = (cols[0] || '').trim();
+                if (first.startsWith('GÜNCEL DEPO STOK DURUMU') || first === 'Ürün Adı') {
+                    mode = 'PRODUCTS';
+                    continue;
+                }
+                if (first.startsWith('ÜRETİM VE SATIŞ HAREKET GEÇMİŞİ') || first === 'Tarih Saat') {
+                    mode = 'HISTORY';
+                    continue;
+                }
+
+                if (mode === 'PRODUCTS' && cols.length >= 5) {
+                    const prod = importedProducts.find(p => p.name.toLowerCase() === first.toLowerCase());
+                    if (prod) {
+                        const stockVal = parseTR(cols[2]);
+                        const perPalletVal = parseTR(cols[4]);
+                        const perSqmVal = (cols[5] && cols[5] !== '-') ? parseTR(cols[5]) : 1;
+                        if (Number.isFinite(stockVal) && stockVal >= 0) prod.stock = Number(stockVal.toFixed(2));
+                        if (isPositiveInteger(perPalletVal)) prod.perPallet = perPalletVal;
+                        if (!isPieceUnit(prod) && isPositiveNumber(perSqmVal)) prod.perSqm = Number(perSqmVal.toFixed(2));
+                    }
+                } else if (mode === 'HISTORY' && cols.length >= 5) {
+                    const ts = cols[0] || getCurrentDateTimeTR();
+                    const turRaw = (cols[1] || '').toLowerCase();
+                    const type = turRaw.includes('üretim') ? 'IN' : (turRaw.includes('satış') ? 'OUT' : '');
+                    const prodName = cols[2] || '';
+                    const prod = importedProducts.find(p => p.name.toLowerCase() === prodName.toLowerCase());
+                    const amt = parseTR(cols[3]);
+
+                    if (type && prod && isPositiveNumber(amt)) {
+                        importedHistory.push({
+                            id: generateUniqueId(),
+                            type: type,
+                            productId: prod.id,
+                            productName: prod.name,
+                            amount: Number(amt.toFixed(2)),
+                            unit: getProductUnit(prod),
+                            detail: cols[5] || '',
+                            note: cols[6] || '',
+                            timestamp: ts
+                        });
+                    }
+                }
+            }
+
+            if (importedHistory.length > 0) {
+                const sim = verifyHistoryConsistency(importedProducts, importedHistory, false);
+                if (sim.valid) {
+                    importedProducts.forEach(p => {
+                        p.stock = sim.balances[p.id];
+                    });
+                }
+            }
+
+            return validateAndSanitizeBackup({
+                products: importedProducts,
+                history: importedHistory,
+                thresholds: appData.thresholds || DEFAULT_THRESHOLDS
+            });
+        }
+
         function verifyHistoryConsistency(productsList, historyList, enforceExactBalance = true) {
             const runningBalances = {};
             productsList.forEach(p => {
@@ -1303,7 +1382,6 @@
                         appData = check.data;
                         return;
                     } else {
-                        console.error("Veri doğrulama hatası:", check.error);
                         const protectedCopy = quarantineCorruptData(raw);
                         corruptDataProtectionFailed = !protectedCopy;
                         appData.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
@@ -1312,20 +1390,17 @@
                         if (banner) banner.classList.remove('hidden');
                         showToast(protectedCopy
                             ? `Bozuk veri ayrı yedek alana korundu. (${check.error})`
-                            : `Bozuk veri yedeklenemedi. Eski veri korunuyor; yedek alınmadan kayıt yapılamaz. (${check.error})`, "error");
+                            : `Bozuk veri yedeklenemedi. (${check.error})`, "error");
                         return;
                     }
                 } catch (e) {
-                    console.error("JSON ayrıştırma hatası:", e);
                     const protectedCopy = quarantineCorruptData(raw);
                     corruptDataProtectionFailed = !protectedCopy;
                     appData.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
                     appData.history = [];
                     appData.thresholds = { ...DEFAULT_THRESHOLDS };
                     if (banner) banner.classList.remove('hidden');
-                    showToast(protectedCopy
-                        ? "Hafıza verisi bozuktu; ham veri ayrı yedek alana korundu."
-                        : "Hafıza verisi bozuk ve yedeklenemedi. Eski veri korunuyor; yedek alınmadan kayıt yapılamaz.", "error");
+                    showToast("Hafıza verisi bozuktu; ham veri ayrı yedek alana korundu.", "error");
                     return;
                 }
             }
@@ -1352,29 +1427,18 @@
                 showToast("Kopyalanacak ham yedek veri bulunamadı.", "error");
                 return;
             }
-            const tempInput = document.createElement('textarea');
-            tempInput.value = rawBackup;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                showToast("Ayrı yedek alandaki ham veri panoya kopyalandı!");
-            } catch (e) {
-                showToast("Kopyalama başarısız oldu.", "error");
-            }
-            document.body.removeChild(tempInput);
+            copyTextUniversal(rawBackup, "Ayrı yedek alandaki ham veri panoya kopyalandı!");
         }
 
         function saveData() {
             if (corruptDataProtectionFailed) {
-                showToast("Güvenlik nedeniyle kayıt durduruldu. Önce bozuk ham veriyi kopyalayıp güvenli bir yere kaydedin.", "error");
+                showToast("Güvenlik nedeniyle kayıt durduruldu. Önce bozuk ham veriyi kopyalayın.", "error");
                 return false;
             }
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
                 return true;
             } catch (e) {
-                console.error("Depolama yazma hatası:", e);
                 showToast("Kayıt başarısız! Cihaz depolama alanı dolu veya erişim engelli.", "error");
                 return false;
             }
@@ -1529,9 +1593,6 @@
             }).join('');
         }
 
-        // ==========================================
-        // 4.5 ÜRÜN SEÇİM PENCERESİ & ÜRETİM GİRİŞİ
-        // ==========================================
         let activePickerTarget = 'uretim';
 
         function setFormCategory(formType, cat) {
@@ -1825,9 +1886,6 @@
             switchTab('stok');
         });
 
-        // ==========================================
-        // 5. SATIŞ (STOK DÜŞME) HESAPLAMA VE KAYIT
-        // ==========================================
         function getCalculatedSaleAmount(product) {
             if (satisEntryMode === 'miktar') {
                 return parseTR(document.getElementById('satis-miktar').value);
@@ -1957,9 +2015,6 @@
             switchTab('stok');
         });
 
-        // ==========================================
-        // 6. HAREKET GEÇMİŞİ DÜZENLEME VE İPTALİ
-        // ==========================================
         function openEditHistoryModal(entryId) {
             const targetId = String(entryId);
             const entry = appData.history.find(h => String(h.id) === targetId);
@@ -2275,9 +2330,50 @@
             }
         });
 
-        // ==========================================
-        // 6.5 GÜVENLİ CSV RAPORLAMA (APK & WEB UYUMLU)
-        // ==========================================
+        async function copyTextUniversal(textToCopy, successMsg) {
+            if (!textToCopy) {
+                showToast("Kopyalanacak veri bulunamadı.", "error");
+                return;
+            }
+            try {
+                const capPlugins = window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins : null;
+                if (capPlugins && capPlugins.Clipboard) {
+                    await capPlugins.Clipboard.write({ string: textToCopy });
+                    showToast(successMsg);
+                    return;
+                }
+            } catch (capClipErr) {
+                console.warn("Capacitor Clipboard hatası:", capClipErr);
+            }
+
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(textToCopy);
+                    showToast(successMsg);
+                    return;
+                }
+            } catch (e) {}
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.focus();
+            tempInput.select();
+            tempInput.setSelectionRange(0, textToCopy.length);
+            try {
+                if (document.execCommand('copy')) {
+                    showToast(successMsg);
+                } else {
+                    showToast("Otomatik kopyalama engellendi, kutudaki metni basılı tutup kopyalayın.", "error");
+                }
+            } catch (err) {
+                showToast("Kopyalama başarısız oldu.", "error");
+            }
+            document.body.removeChild(tempInput);
+        }
+
         function sanitizeCSVCell(value) {
             let str = value === null || value === undefined ? '' : String(value);
             if (/^[=+\-@\t\r]/.test(str)) {
@@ -2352,7 +2448,6 @@
         }
 
         async function shareOrSaveCSVNative(csv, fileName) {
-            // 1. Öncelik: Capacitor Native Filesystem + Share (Android APK için %100 kesin çözüm)
             try {
                 const capPlugins = window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins : null;
                 if (capPlugins && capPlugins.Filesystem && capPlugins.Share) {
@@ -2381,10 +2476,9 @@
                     return;
                 }
             } catch (nativeErr) {
-                console.warn("Capacitor Share/Filesystem hatası veya iptal:", nativeErr);
+                console.warn("Capacitor Share/Filesystem hatası:", nativeErr);
             }
 
-            // 2. İkinci Öncelik: Tarayıcı Web Share API
             try {
                 const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
                 const fileObj = new File([blob], fileName, { type: 'text/csv;charset=utf-8;' });
@@ -2437,6 +2531,272 @@
             }
         }
 
+        function renderSettingsForm() {
+            const briketList = document.getElementById('ayarlar-briket-list');
+            const parkeList = document.getElementById('ayarlar-parke-list');
+
+            briketList.innerHTML = '';
+            parkeList.innerHTML = '';
+
+            appData.products.forEach(prod => {
+                if (prod.category === 'briket') {
+                    briketList.innerHTML += `
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                            <span class="font-bold text-sm text-slate-800">${escapeHTML(prod.name)}</span>
+                            <div class="w-32">
+                                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">1 Palet (Tam Sayı)</label>
+                                <input type="text" inputmode="numeric" data-prod-id="${escapeHTML(prod.id)}" data-field="perPallet" value="${formatTR(prod.perPallet)}"
+                                    class="setting-input format-number w-full bg-white border border-slate-300 text-slate-900 text-sm font-bold rounded-lg p-2 text-right">
+                            </div>
+                        </div>
+                    `;
+                } else if (isPieceUnit(prod)) {
+                    parkeList.innerHTML += `
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="font-bold text-sm text-slate-800">${escapeHTML(prod.name)}</div>
+                                <div class="text-[10px] text-slate-500">Birim: Adet (Tam Sayı)</div>
+                            </div>
+                            <div class="w-32">
+                                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">1 Palet (Tam Sayı)</label>
+                                <input type="text" inputmode="numeric" data-prod-id="${escapeHTML(prod.id)}" data-field="perPallet" value="${formatTR(prod.perPallet)}"
+                                    class="setting-input format-number w-full bg-white border border-slate-300 text-slate-900 text-sm font-bold rounded-lg p-2 text-right">
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    parkeList.innerHTML += `
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
+                            <div class="font-bold text-sm text-slate-800">${escapeHTML(prod.name)}</div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">1 Palet (Tam Sayı)</label>
+                                    <input type="text" inputmode="numeric" data-prod-id="${escapeHTML(prod.id)}" data-field="perPallet" value="${formatTR(prod.perPallet)}"
+                                        class="setting-input format-number w-full bg-white border border-slate-300 text-slate-900 text-sm font-bold rounded-lg p-2">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">1 m² Taş Adedi</label>
+                                    <input type="text" inputmode="decimal" data-prod-id="${escapeHTML(prod.id)}" data-field="perSqm" value="${formatTR(prod.perSqm)}"
+                                        class="setting-input format-number w-full bg-white border border-slate-300 text-slate-900 text-sm font-bold rounded-lg p-2">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            const thresholds = appData.thresholds || DEFAULT_THRESHOLDS;
+            const briketMinInput = document.getElementById('ayarlar-briket-min');
+            const parkeMinInput = document.getElementById('ayarlar-parke-min');
+            if (briketMinInput) briketMinInput.value = formatTR(thresholds.briketMin);
+            if (parkeMinInput) parkeMinInput.value = formatTR(thresholds.parkeMin);
+
+            attachNumberFormatters();
+        }
+
+        document.getElementById('form-ayarlar').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const pendingUpdates = [];
+
+            const inputs = document.querySelectorAll('.setting-input');
+            for (const input of inputs) {
+                const prodId = input.getAttribute('data-prod-id');
+                const field = input.getAttribute('data-field');
+                const prod = appData.products.find(p => p.id === prodId);
+                if (!prod) {
+                    showToast("Bilinmeyen ürün kaydı tespit edildi.", "error");
+                    return;
+                }
+
+                const val = parseTR(input.value);
+                if (field === 'perPallet') {
+                    if (!isPositiveInteger(val)) {
+                        showToast(`${prod.name} için palet içi adet pozitif tam sayı olmalıdır!`, "error");
+                        input.focus();
+                        return;
+                    }
+                } else if (field === 'perSqm') {
+                    if (!isPositiveNumber(val)) {
+                        showToast(`${prod.name} için 1 m² taş adedi 0'dan büyük olmalıdır!`, "error");
+                        input.focus();
+                        return;
+                    }
+                }
+                pendingUpdates.push({ prod, field, val });
+            }
+
+            const briketMinVal = parseTR(document.getElementById('ayarlar-briket-min').value);
+            const parkeMinVal = parseTR(document.getElementById('ayarlar-parke-min').value);
+
+            if (!Number.isFinite(briketMinVal) || briketMinVal < 0 || !Number.isInteger(briketMinVal)) {
+                showToast("Briket minimum uyarı sınırı 0 veya pozitif tam sayı olmalıdır!", "error");
+                return;
+            }
+            if (!Number.isFinite(parkeMinVal) || parkeMinVal < 0) {
+                showToast("Parke taşı minimum uyarı sınırı 0 veya pozitif bir sayı olmalıdır!", "error");
+                return;
+            }
+
+            const prevProducts = JSON.parse(JSON.stringify(appData.products));
+            const prevThresholds = { ...(appData.thresholds || DEFAULT_THRESHOLDS) };
+
+            for (const upd of pendingUpdates) {
+                upd.prod[upd.field] = upd.val;
+            }
+            appData.thresholds = {
+                briketMin: briketMinVal,
+                parkeMin: Number(parkeMinVal.toFixed(2))
+            };
+
+            if (!saveData()) {
+                appData.products = prevProducts;
+                appData.thresholds = prevThresholds;
+                return;
+            }
+
+            populateSelects();
+            renderStockLists();
+            renderStatusSummary();
+            showToast("Tüm kalıp, palet ve kritik stok uyarı ayarları kaydedildi!");
+        });
+
+        document.getElementById('btn-export').addEventListener('click', function () {
+            const jsonStr = JSON.stringify(appData, null, 2);
+            copyTextUniversal(jsonStr, "JSON yedek verisi panoya kopyalandı!");
+        });
+
+        document.getElementById('btn-import-toggle').addEventListener('click', function () {
+            document.getElementById('import-box').classList.toggle('hidden');
+        });
+
+        document.getElementById('btn-import-cancel').addEventListener('click', function () {
+            document.getElementById('import-box').classList.add('hidden');
+        });
+
+        document.getElementById('btn-import-apply').addEventListener('click', function () {
+            const raw = document.getElementById('import-json-input').value.trim();
+            if (!raw) {
+                showToast("Lütfen Excel (.csv) raporunu veya JSON yedek kodunu yapıştırın.", "error");
+                return;
+            }
+            try {
+                let validation;
+                if (raw.startsWith('{')) {
+                    const parsed = JSON.parse(raw);
+                    validation = validateAndSanitizeBackup(parsed);
+                } else {
+                    validation = parseCSVBackupText(raw);
+                }
+
+                if (!validation.valid) {
+                    showToast(`Yedek reddedildi: ${validation.error}`, "error");
+                    return;
+                }
+
+                if (corruptDataProtectionFailed) {
+                    const oldRaw = localStorage.getItem(STORAGE_KEY) || '';
+                    if (!oldRaw || !quarantineCorruptData(oldRaw)) {
+                        showToast("Eski bozuk veri güvenli biçimde yedeklenemedi. İçe aktarma durduruldu.", "error");
+                        return;
+                    }
+                    corruptDataProtectionFailed = false;
+                }
+
+                const prevData = JSON.parse(JSON.stringify(appData));
+                appData = validation.data;
+                if (!saveData()) {
+                    appData = prevData;
+                    return;
+                }
+                let quarantineCleared = true;
+                try {
+                    localStorage.removeItem(CORRUPT_BACKUP_KEY);
+                    corruptDataProtectionFailed = false;
+                } catch (cleanupError) {
+                    quarantineCleared = false;
+                }
+                const banner = document.getElementById('corrupt-data-banner');
+                if (banner && quarantineCleared) banner.classList.add('hidden');
+
+                document.getElementById('import-box').classList.add('hidden');
+                document.getElementById('import-json-input').value = '';
+                populateSelects();
+                renderStockLists();
+                renderStatusSummary();
+                renderSettingsForm();
+                renderHistoryList();
+                showToast("Yedek veriler doğrulandı ve başarıyla geri yüklendi!");
+            } catch (err) {
+                showToast("Hatalı veri formatı! Yedek yüklenemedi.", "error");
+            }
+        });
+
+        document.getElementById('btn-reset-confirm').addEventListener('click', function () {
+            document.getElementById('reset-warning-box').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-reset-no').addEventListener('click', function () {
+            document.getElementById('reset-warning-box').classList.add('hidden');
+        });
+
+        document.getElementById('btn-reset-yes').addEventListener('click', function () {
+            const prevData = JSON.parse(JSON.stringify(appData));
+            const freshData = {
+                products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
+                history: [],
+                thresholds: { ...DEFAULT_THRESHOLDS }
+            };
+
+            appData = freshData;
+            if (!saveData()) {
+                appData = prevData;
+                return;
+            }
+
+            try {
+                localStorage.removeItem(CORRUPT_BACKUP_KEY);
+                corruptDataProtectionFailed = false;
+                const banner = document.getElementById('corrupt-data-banner');
+                if (banner) banner.classList.add('hidden');
+            } catch (e) {}
+
+            populateSelects();
+            renderStockLists();
+            renderStatusSummary();
+            renderSettingsForm();
+            renderHistoryList();
+            document.getElementById('reset-warning-box').classList.add('hidden');
+            showToast("Tüm veriler başarıyla sıfırlandı ve kaydedildi.");
+            switchTab('stok');
+        });
+
+        function setupAndroidBackHandler() {
+            if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+                window.Capacitor.Plugins.App.addListener('backButton', function () {
+                    const picker = document.getElementById('product-picker-modal');
+                    if (picker && !picker.classList.contains('hidden')) {
+                        closeProductPicker();
+                        return;
+                    }
+                    const filterModal = document.getElementById('history-filter-modal');
+                    if (filterModal && !filterModal.classList.contains('hidden')) {
+                        closeHistoryFilterPicker();
+                        return;
+                    }
+                    const editModal = document.getElementById('edit-history-modal');
+                    if (editModal && !editModal.classList.contains('hidden')) {
+                        closeEditHistoryModal();
+                        return;
+                    }
+                    if (currentTab !== 'stok') {
+                        switchTab('stok');
+                        return;
+                    }
+                    window.Capacitor.Plugins.App.exitApp();
+                });
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', function () {
             const copyBackupButton = document.getElementById('btn-copy-corrupt-backup');
             if (copyBackupButton) copyBackupButton.addEventListener('click', copyRawCorruptBackup);
@@ -2445,47 +2805,7 @@
             if (copyCsvBtn) {
                 copyCsvBtn.addEventListener('click', async function () {
                     const textToCopy = window.lastGeneratedCSV || (document.getElementById('csv-preview-textarea') ? document.getElementById('csv-preview-textarea').value : '');
-                    if (!textToCopy) {
-                        showToast("Önce Excel (.csv) İndir butonuna basın.", "error");
-                        return;
-                    }
-
-                    // 1. Capacitor Native Clipboard (Android APK panosuna doğrudan yazar)
-                    try {
-                        const capPlugins = window.Capacitor && window.Capacitor.Plugins ? window.Capacitor.Plugins : null;
-                        if (capPlugins && capPlugins.Clipboard) {
-                            await capPlugins.Clipboard.write({ string: textToCopy });
-                            showToast("Excel (.csv) rapor içeriği panoya kopyalandı!");
-                            return;
-                        }
-                    } catch (capClipErr) {
-                        console.warn("Capacitor Clipboard hatası:", capClipErr);
-                    }
-
-                    // 2. Web Clipboard API
-                    try {
-                        if (navigator.clipboard && navigator.clipboard.writeText) {
-                            await navigator.clipboard.writeText(textToCopy);
-                            showToast("Excel (.csv) rapor içeriği panoya kopyalandı!");
-                            return;
-                        }
-                    } catch (e) {}
-
-                    // 3. Klasik Seçim + execCommand Yedeği
-                    const previewArea = document.getElementById('csv-preview-textarea');
-                    if (previewArea) {
-                        previewArea.classList.remove('hidden');
-                        previewArea.focus();
-                        previewArea.select();
-                        previewArea.setSelectionRange(0, textToCopy.length);
-                        try {
-                            if (document.execCommand('copy')) {
-                                showToast("Excel (.csv) rapor içeriği panoya kopyalandı!");
-                                return;
-                            }
-                        } catch (err) {}
-                    }
-                    showToast("Metin seçildi, açılan menüden Kopyala'ya dokunun.", "error");
+                    await copyTextUniversal(textToCopy, "Excel (.csv) rapor içeriği panoya kopyalandı!");
                 });
             }
 
@@ -2499,30 +2819,6 @@
                     }
                     const fileName = window.lastGeneratedCSVName || 'Univers_Stok_Raporu.csv';
                     await shareOrSaveCSVNative(textToShare, fileName);
-                });
-            }
-
-            const shareCsvBtn = document.getElementById('btn-share-csv');
-            if (shareCsvBtn) {
-                shareCsvBtn.addEventListener('click', function () {
-                    const textToShare = window.lastGeneratedCSV || '';
-                    if (!textToShare) return;
-                    const fileName = window.lastGeneratedCSVName || 'Stok_Raporu.csv';
-                    try {
-                        const blob = new Blob([textToShare], { type: 'text/csv;charset=utf-8;' });
-                        const fileObj = new File([blob], fileName, { type: 'text/csv;charset=utf-8;' });
-                        if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
-                            navigator.share({ files: [fileObj], title: 'Stok Raporu' }).catch(() => {});
-                            return;
-                        }
-                        if (navigator.share) {
-                            navigator.share({ title: 'Univers Stok Raporu', text: textToShare }).catch(() => {});
-                            return;
-                        }
-                    } catch (e) {}
-                    const blob = new Blob([textToShare], { type: 'text/csv;charset=utf-8;' });
-                    const url = URL.createObjectURL(blob);
-                    window.open(url, '_blank');
                 });
             }
 
